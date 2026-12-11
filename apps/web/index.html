@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>宝可梦猜猜看 · Pokédex Field Guide</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23FAF7F0' stroke='%231C1917' stroke-width='4'/%3E%3Cpath d='M3 32a29 29 0 0 1 58 0Z' fill='%23E3350D' stroke='%231C1917' stroke-width='4'/%3E%3Cline x1='3' y1='32' x2='61' y2='32' stroke='%231C1917' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23FAF7F0' stroke='%231C1917' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%231C1917'/%3E%3C/svg%3E"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = window.localStorage.getItem('pokemon_guess_theme');
+          var theme = saved === 'dark' ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (_err) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+  </head>
+  <body class="editorial-paper antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "pokemon-guess",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.30.3",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @pokemon/api --filter @pokemon/web dev",
+    "dev:api": "pnpm --filter @pokemon/api dev",
+    "dev:web": "pnpm --filter @pokemon/web dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm --filter @pokemon/shared build && pnpm -r typecheck",
+    "lint": "eslint . --max-warnings 0",
+    "test": "pnpm -r test",
+    "sync:pokeapi": "./apps/api/node_modules/.bin/tsx apps/api/src/interfaces/cli/syncPokeApi.ts",
+    "import:pack": "./apps/api/node_modules/.bin/tsx apps/api/src/interfaces/cli/importPack.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.28.0",
+    "eslint": "^9.28.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^16.0.0",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.75.0"
+  }
+}

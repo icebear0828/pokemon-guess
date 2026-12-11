@@ -1,0 +1,1898 @@
+[
+  {
+    "slug": "bulbasaur",
+    "dexNumber": 1,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 无印篇》",
+        "year": 1997,
+        "roleNote": "原为隐秘村庄的守护者，加入主角队伍后拒绝进化，后来长期在大木研究所负责调解争端"
+      },
+      {
+        "type": "movie",
+        "title": "剧场版《超梦的逆袭》",
+        "year": 1998,
+        "roleNote": "随主角一行前往新岛赴宴，并在暴风雨与克隆体对决中守护同伴"
+      },
+      {
+        "type": "manga",
+        "title": "漫画《宝可梦特别篇》",
+        "year": 1997,
+        "roleNote": "赤红最初从大木博士手中获得的初始伙伴之一"
+      }
+    ]
+  },
+  {
+    "slug": "charmander",
+    "dexNumber": 4,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 无印篇》",
+        "year": 1997,
+        "roleNote": "在大雨中独自守护尾巴火焰等待原训练家归来，被主角救下后成为核心战力"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 红·绿》",
+        "year": 1996,
+        "roleNote": "关都地区可供玩家选择的三只初始伙伴之一"
+      }
+    ]
+  },
+  {
+    "slug": "charizard",
+    "dexNumber": 6,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《结晶塔的帝王》",
+        "year": 2000,
+        "roleNote": "从山谷千里驰援，在结晶塔中与传说宝可梦展开空中激战救下主角"
+      },
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 无印篇 / 旅途》",
+        "year": 1998,
+        "roleNote": "前期桀骜不驯，经橘子群岛冰封事件后彻底建立羁绊，亦是伽勒尔冠军丹帝的王牌"
+      },
+      {
+        "type": "anime",
+        "title": "特别篇《宝可梦 起源》",
+        "year": 2013,
+        "roleNote": "作为赤红的王牌在华蓝洞窟首次展现超进化形态"
+      }
+    ]
+  },
+  {
+    "slug": "squirtle",
+    "dexNumber": 7,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 无印篇》",
+        "year": 1997,
+        "roleNote": "戴着标志性墨镜的街头军团首领，后来归队成为消防队核心并屡次支援主角"
+      },
+      {
+        "type": "movie",
+        "title": "剧场版《超梦的逆袭》",
+        "year": 1998,
+        "roleNote": "随主角登上新岛并在危机中挺身而出"
+      }
+    ]
+  },
+  {
+    "slug": "blastoise",
+    "dexNumber": 9,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《超梦的逆袭》",
+        "year": 1998,
+        "roleNote": "作为受邀训练家的主力之一与克隆体展开对抗"
+      },
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 无印篇》",
+        "year": 2002,
+        "roleNote": "小茂在城都联盟白银大会上的王牌主力，与主角的火系王牌上演经典对决"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 蓝》",
+        "year": 1996,
+        "roleNote": "担任初代版本封面代表"
+      }
+    ]
+  },
+  {
+    "slug": "butterfree",
+    "dexNumber": 12,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 无印篇》",
+        "year": 1997,
+        "roleNote": "主角最早收服并进化至最终阶段的伙伴，在迁徙季为了追寻粉色伴侣而催泪告别"
+      },
+      {
+        "type": "movie",
+        "title": "剧场版《就决定是你了！》",
+        "year": 2017,
+        "roleNote": "重现了从孵化进化到海边挥泪道别的经典桥段"
+      }
+    ]
+  },
+  {
+    "slug": "pikachu",
+    "dexNumber": 25,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《超梦的逆袭》",
+        "year": 1998,
+        "roleNote": "不愿与克隆体互相伤害，在终局流下泪水唤回石化的训练家"
+      },
+      {
+        "type": "movie",
+        "title": "真人电影《大侦探皮卡丘》",
+        "year": 2019,
+        "roleNote": "戴着猎鹿帽、嗜好咖啡的大叔嗓失忆侦探搭档"
+      },
+      {
+        "type": "anime",
+        "title": "动画《宝可梦》全系列",
+        "year": 1997,
+        "roleNote": "拒绝进入精灵球、与小智同行二十余年的招牌主角搭档"
+      }
+    ]
+  },
+  {
+    "slug": "jigglypuff",
+    "dexNumber": 39,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 无印篇》",
+        "year": 1998,
+        "roleNote": "随身携带麦克风记号笔，每逢观众被歌声催眠就会气鼓鼓地在大家脸上涂鸦"
+      },
+      {
+        "type": "movie",
+        "title": "真人电影《大侦探皮卡丘》",
+        "year": 2019,
+        "roleNote": "在莱姆市咖啡馆舞台上演唱催眠曲让客人昏昏欲睡"
+      }
+    ]
+  },
+  {
+    "slug": "meowth",
+    "dexNumber": 52,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦》全系列",
+        "year": 1997,
+        "roleNote": "为博取心仪对象芳心而自学人类语言与双足行走，长期作为火箭队三人组的翻译与智囊"
+      },
+      {
+        "type": "movie",
+        "title": "剧场版《超梦的逆袭》",
+        "year": 1998,
+        "roleNote": "在月下与克隆体并肩仰望月亮，道出「大家都在同一片月光下」的名台词"
+      }
+    ]
+  },
+  {
+    "slug": "psyduck",
+    "dexNumber": 54,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 无印篇》",
+        "year": 1997,
+        "roleNote": "小霞队伍中总爱自己跑出精灵球的呆萌成员，头痛到极限时会爆发出惊人念力"
+      },
+      {
+        "type": "movie",
+        "title": "真人电影《大侦探皮卡丘》",
+        "year": 2019,
+        "roleNote": "记者露西的搭档，需要靠足底按摩保持平静以防压力过载引发冲击波"
+      }
+    ]
+  },
+  {
+    "slug": "arcanine",
+    "dexNumber": 59,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 无印篇》",
+        "year": 1997,
+        "roleNote": "君莎小姐警队的代表性警犬，也在小茂的关都与城都主力阵中登场"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 红》",
+        "year": 1996,
+        "roleNote": "在古代壁画中曾与三圣鸟并列出现的传说分类宝可梦"
+      }
+    ]
+  },
+  {
+    "slug": "gengar",
+    "dexNumber": 94,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 旅途》",
+        "year": 2020,
+        "roleNote": "曾遭前训练家遗弃在樱木研究所附近，被小智收服后学会超极巨化成为世界锦标赛主力"
+      },
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 无印篇》",
+        "year": 1997,
+        "roleNote": "在紫苑镇宝可梦塔与鬼斯、鬼斯通一同恶作剧，并在片头动画中与尼多力诺经典对决"
+      }
+    ]
+  },
+  {
+    "slug": "gyarados",
+    "dexNumber": 130,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 超世代 / 太阳&月亮》",
+        "year": 2003,
+        "roleNote": "小霞克服童年心理阴影后收服的王牌，后期掌握超进化"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 金·银》",
+        "year": 1999,
+        "roleNote": "在愤怒之湖以稀有的红色异色个体登场，成为玩家最难忘的剧情遭遇之一"
+      }
+    ]
+  },
+  {
+    "slug": "lapras",
+    "dexNumber": 131,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 橘子群岛篇》",
+        "year": 1999,
+        "roleNote": "年幼落单时被主角救下，一路载着一行人渡海巡游橘子群岛，最终回到族群成为首领"
+      },
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 地平线》",
+        "year": 2023,
+        "roleNote": "古代冒险家卢修斯的六英雄之一，拥有在迷雾海域歌唱引导航线的能力"
+      }
+    ]
+  },
+  {
+    "slug": "ditto",
+    "dexNumber": 132,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 无印篇》",
+        "year": 1997,
+        "roleNote": "变身成其他宝可梦时总保留标志性豆豆眼的经典集数主角"
+      },
+      {
+        "type": "movie",
+        "title": "真人电影《大侦探皮卡丘》",
+        "year": 2019,
+        "roleNote": "经过基因实验能够伪装成人类并作为反派贴身保镖潜伏"
+      }
+    ]
+  },
+  {
+    "slug": "eevee",
+    "dexNumber": 133,
+    "mediaAppearances": [
+      {
+        "type": "game",
+        "title": "正作《宝可梦 Let's Go! 伊布》",
+        "year": 2018,
+        "roleNote": "可趴在主角头顶的封面搭档，拥有多种元素进化分支的超高人气代表"
+      },
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 旅途》",
+        "year": 2020,
+        "roleNote": "小春的专属伙伴，能够模仿各种进化型的招式却始终保持最初形态"
+      }
+    ]
+  },
+  {
+    "slug": "snorlax",
+    "dexNumber": 143,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 橘子群岛篇》",
+        "year": 1999,
+        "roleNote": "吃光文旦岛整片果园后被收服，凭惊人耐久与破坏光线屡次在大赛逆转战局"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 红·绿》",
+        "year": 1996,
+        "roleNote": "在关都公路上呼呼大睡挡住去路，必须吹奏宝可梦之笛才能唤醒的标志性路障"
+      }
+    ]
+  },
+  {
+    "slug": "articuno",
+    "dexNumber": 144,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《洛奇亚爆诞》",
+        "year": 1999,
+        "roleNote": "橘子群岛冰之岛的守护者，因收藏家破坏平衡而卷入三神鸟之战"
+      },
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 超世代》",
+        "year": 2005,
+        "roleNote": "开拓头脑达拉的好友，在对战工厂与主角的喷火龙展开巅峰空战"
+      }
+    ]
+  },
+  {
+    "slug": "zapdos",
+    "dexNumber": 145,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《洛奇亚爆诞》",
+        "year": 1999,
+        "roleNote": "雷之岛的守护神鸟，失衡引发覆盖全球的极端气候异变"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 红·绿》",
+        "year": 1996,
+        "roleNote": "栖息于关都无人发电厂深处的三圣鸟之一"
+      }
+    ]
+  },
+  {
+    "slug": "moltres",
+    "dexNumber": 146,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《洛奇亚爆诞》",
+        "year": 1999,
+        "roleNote": "火之岛的守护神鸟，最先被贪婪的收藏家捕获从而引爆世界危机"
+      },
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 无印篇》",
+        "year": 1998,
+        "roleNote": "石英大会开幕式圣火的传说火种来源"
+      }
+    ]
+  },
+  {
+    "slug": "dragonite",
+    "dexNumber": 149,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《超梦的逆袭》",
+        "year": 1998,
+        "roleNote": "背着邮包穿梭于暴风雨中，为受邀训练家送达神秘邀请函的信使"
+      },
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 旅途》",
+        "year": 2020,
+        "roleNote": "在龙之岛进化后主动拥抱主角并入队，成为八大师赛的夺冠功臣之一"
+      }
+    ]
+  },
+  {
+    "slug": "mewtwo",
+    "dexNumber": 150,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《超梦的逆袭》",
+        "year": 1998,
+        "roleNote": "诞生于基因实验的孤傲强者，质问自身存在意义并掀起席卷新岛的风暴"
+      },
+      {
+        "type": "movie",
+        "title": "剧场版《神速的盖诺赛克特 超梦觉醒》",
+        "year": 2013,
+        "roleNote": "以超进化形态高速迎战机械军团，守护宝可梦山丘"
+      },
+      {
+        "type": "movie",
+        "title": "真人电影《大侦探皮卡丘》",
+        "year": 2019,
+        "roleNote": "逃出研究所并促成主角父子灵魂融合的关键角色"
+      }
+    ]
+  },
+  {
+    "slug": "mew",
+    "dexNumber": 151,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《超梦的逆袭》",
+        "year": 1998,
+        "roleNote": "天真顽皮地从南美遗迹现身，与自己的基因复制体正面交锋"
+      },
+      {
+        "type": "movie",
+        "title": "剧场版《梦幻与波导的勇者 路卡利欧》",
+        "year": 2005,
+        "roleNote": "栖息在世界初始之树，贪玩地将主角的搭档带回树冠玩耍"
+      }
+    ]
+  },
+  {
+    "slug": "pichu",
+    "dexNumber": 172,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版短篇《皮丘与皮卡丘》",
+        "year": 2000,
+        "roleNote": "活跃在摩天都市天台上的顽皮双胞胎兄弟"
+      },
+      {
+        "type": "movie",
+        "title": "剧场版《阿尔宙斯 超克的时空》",
+        "year": 2009,
+        "roleNote": "带有独特锯齿状左耳的个体在米季纳神殿遗址帮忙盗取牢房钥匙"
+      }
+    ]
+  },
+  {
+    "slug": "togepi",
+    "dexNumber": 175,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 无印篇》",
+        "year": 1998,
+        "roleNote": "从蛋中破壳后第一眼看到小霞并认其为母，总在危机时刻无意使出挥指化险为夷"
+      },
+      {
+        "type": "movie",
+        "title": "剧场版《洛奇亚爆诞》",
+        "year": 1999,
+        "roleNote": "全程被小霞抱在怀中见证三神鸟与海之神的激战"
+      }
+    ]
+  },
+  {
+    "slug": "umbreon",
+    "dexNumber": 197,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 无印篇》",
+        "year": 2000,
+        "roleNote": "小茂最信赖的搭档之一，在夜色下以优雅身姿击败劲敌"
+      },
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 地平线》",
+        "year": 2023,
+        "roleNote": "探索队反派斯琵奈尔麾下的战术型主力"
+      }
+    ]
+  },
+  {
+    "slug": "unown",
+    "dexNumber": 201,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《结晶塔的帝王》",
+        "year": 2000,
+        "roleNote": "成群聚集响应小女孩思念，将整座宅邸改造成水晶城堡并具现出幻想守护者"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 金·银》",
+        "year": 1999,
+        "roleNote": "沉睡在城都地区阿露福遗迹中的神秘象形文字族群"
+      }
+    ]
+  },
+  {
+    "slug": "wobbuffet",
+    "dexNumber": 202,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦》系列",
+        "year": 2000,
+        "roleNote": "武藏在交换大会意外换得的搞笑担当，总在火箭队开场白最后突然跳出来敬礼喊口号"
+      },
+      {
+        "type": "movie",
+        "title": "剧场版《光环的超魔神 胡帕》",
+        "year": 2015,
+        "roleNote": "曾以镜面反射正面弹回神兽攻击的传奇战绩缔造者"
+      }
+    ]
+  },
+  {
+    "slug": "scizor",
+    "dexNumber": 212,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《雪拉比 穿梭时空的相遇》",
+        "year": 2001,
+        "roleNote": "火箭队高层比夏斯使用的冷酷主力，在森林追捕行动中展现压倒性速度"
+      },
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 无印篇》",
+        "year": 2002,
+        "roleNote": "小茂在白银大会派出的高速钢系战力"
+      }
+    ]
+  },
+  {
+    "slug": "raikou",
+    "dexNumber": 243,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "特别篇《雷公 雷之传说》",
+        "year": 2001,
+        "roleNote": "城都地区三圣兽之一，在漫天雷云中击碎火箭队的捕兽水晶系统"
+      },
+      {
+        "type": "movie",
+        "title": "剧场版《幻影的霸者 索罗亚克》",
+        "year": 2010,
+        "roleNote": "以异色形态现身王冠市守护城市秩序"
+      }
+    ]
+  },
+  {
+    "slug": "entei",
+    "dexNumber": 244,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《结晶塔的帝王》",
+        "year": 2000,
+        "roleNote": "由神秘文字力量具现而出，化作威严父亲形象守护孤独的小女孩"
+      },
+      {
+        "type": "movie",
+        "title": "剧场版《就决定是你了！》",
+        "year": 2017,
+        "roleNote": "在虹色之羽的旅程中现身森林考验训练家一行"
+      }
+    ]
+  },
+  {
+    "slug": "suicune",
+    "dexNumber": 245,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《雪拉比 穿梭时空的相遇》",
+        "year": 2001,
+        "roleNote": "拥有净化浑浊湖水神力的北风化身，协助拯救濒临枯萎的森林之神"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 水晶版》",
+        "year": 2000,
+        "roleNote": "作为版本封面主角在城都各地现身试炼玩家"
+      }
+    ]
+  },
+  {
+    "slug": "tyranitar",
+    "dexNumber": 248,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《雪拉比 穿梭时空的相遇》",
+        "year": 2001,
+        "roleNote": "被黑暗球强行控制的狂暴巨兽，一击即可夷平整片森林"
+      },
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 XY&Z》",
+        "year": 2016,
+        "roleNote": "艾岚在密阿雷大会决赛首发登场的沙暴重装主力"
+      }
+    ]
+  },
+  {
+    "slug": "lugia",
+    "dexNumber": 249,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《洛奇亚爆诞》",
+        "year": 1999,
+        "roleNote": "深海苏醒的海之神，在陶笛旋律伴奏下平息冰雷火三圣鸟的怒火"
+      },
+      {
+        "type": "movie",
+        "title": "剧场版《大家的故事》",
+        "year": 2018,
+        "roleNote": "每年在风来城祭典最后一日乘风降临赐予恩惠的传说守护神"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 银 / 魂银》",
+        "year": 1999,
+        "roleNote": "漩涡列岛深处的封面传说宝可梦"
+      }
+    ]
+  },
+  {
+    "slug": "ho-oh",
+    "dexNumber": 250,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 无印篇》第1集",
+        "year": 1997,
+        "roleNote": "在雷雨初霁的彩虹天际掠过，激励刚踏上旅途的少年走向世界"
+      },
+      {
+        "type": "movie",
+        "title": "剧场版《就决定是你了！》",
+        "year": 2017,
+        "roleNote": "落下虹色之羽选定虹之勇者，在天青山巅接受挑战"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 金 / 心金》",
+        "year": 1999,
+        "roleNote": "铃铛塔顶端的封面传说宝可梦"
+      }
+    ]
+  },
+  {
+    "slug": "celebi",
+    "dexNumber": 251,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《雪拉比 穿梭时空的相遇》",
+        "year": 2001,
+        "roleNote": "跨越四十年时空逃避盗猎者追捕的森林之神，与年少大木雪成结下深厚友情"
+      },
+      {
+        "type": "movie",
+        "title": "剧场版《幻影的霸者 索罗亚克》",
+        "year": 2010,
+        "roleNote": "时隔二十年重返王冠市，其时空涟漪成为反派觊觎的目标"
+      }
+    ]
+  },
+  {
+    "slug": "sceptile",
+    "dexNumber": 254,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 超世代 / 钻石&珍珠》",
+        "year": 2006,
+        "roleNote": "常叼着树枝的冷酷王牌，曾在神奥联盟半决赛中以叶刃终结传说中的噩梦神"
+      },
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 XY&Z》",
+        "year": 2016,
+        "roleNote": "翔太的王牌主力，可进行超进化与羁绊忍蛙上演宿命对决"
+      }
+    ]
+  },
+  {
+    "slug": "blaziken",
+    "dexNumber": 257,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 无印篇 / 超世代》",
+        "year": 2002,
+        "roleNote": "在城都白银大会抢先亮相的新世代格斗踢技强者，亦是小遥一路培养进化的主力"
+      },
+      {
+        "type": "movie",
+        "title": "剧场版《裂空的访问者 代欧奇希斯》",
+        "year": 2004,
+        "roleNote": "在拉鲁斯市高科技对战塔中大放异彩"
+      }
+    ]
+  },
+  {
+    "slug": "gardevoir",
+    "dexNumber": 282,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 XY》",
+        "year": 2014,
+        "roleNote": "卡洛斯冠军卡露妮的招牌王牌，仅凭眼神默契即可发动超进化"
+      },
+      {
+        "type": "movie",
+        "title": "剧场版《波尔凯尼恩与机巧的玛机雅娜》",
+        "year": 2016,
+        "roleNote": "以稀有的白色异色超进化形态作为王女基米娅的守护者出场"
+      }
+    ]
+  },
+  {
+    "slug": "absol",
+    "dexNumber": 359,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《七夜的许愿星 基拉祈》",
+        "year": 2003,
+        "roleNote": "感知法恩斯灾厄将至而现身，引导主角团守护千年彗星圣地"
+      },
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 超世代》",
+        "year": 2005,
+        "roleNote": "华丽大赛劲敌瞬的优雅战力，擅长用旋风斩打造绚丽舞台"
+      }
+    ]
+  },
+  {
+    "slug": "metagross",
+    "dexNumber": 376,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 XY / 旅途》",
+        "year": 2015,
+        "roleNote": "丰缘冠军大吾的银色异色超进化王牌，拥有超高速运算与压倒性钢系火力"
+      },
+      {
+        "type": "movie",
+        "title": "剧场版《裂空的访问者 代欧奇希斯》",
+        "year": 2004,
+        "roleNote": "在对战塔双打战中展现坚不可摧的攻防实力"
+      }
+    ]
+  },
+  {
+    "slug": "latias",
+    "dexNumber": 380,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《水都的守护神 拉帝亚斯与拉帝欧斯》",
+        "year": 2002,
+        "roleNote": "化作少女模样在水都奥多马雷与主角结伴游玩，守护心之水滴"
+      },
+      {
+        "type": "movie",
+        "title": "剧场版《光环的超魔神 胡帕》",
+        "year": 2015,
+        "roleNote": "被召唤至荒漠市并超进化迎战失控的传说军团"
+      }
+    ]
+  },
+  {
+    "slug": "latios",
+    "dexNumber": 381,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《水都的守护神 拉帝亚斯与拉帝欧斯》",
+        "year": 2002,
+        "roleNote": "为保护妹妹与水都居民抵挡海啸，最终献出生命化为新的心之水滴"
+      },
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 钻石&珍珠》",
+        "year": 2010,
+        "roleNote": "神兽男达克多派出的第二只传说宝可梦，在半决赛与皮卡丘同归于尽"
+      }
+    ]
+  },
+  {
+    "slug": "kyogre",
+    "dexNumber": 382,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《苍海的王子 玛纳霏》",
+        "year": 2006,
+        "roleNote": "响应海之神殿危机率领海洋群落现身击退海盗潜艇"
+      },
+      {
+        "type": "movie",
+        "title": "剧场版《光环的超魔神 胡帕》",
+        "year": 2015,
+        "roleNote": "以原始回归姿态参与荒漠市神兽大混战"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 蓝宝石 / 始源蓝宝石》",
+        "year": 2002,
+        "roleNote": "水舰队企图唤醒以扩张海洋的封面超古代神兽"
+      }
+    ]
+  },
+  {
+    "slug": "groudon",
+    "dexNumber": 383,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《七夜的许愿星 基拉祈》",
+        "year": 2003,
+        "roleNote": "反派魔术师企图利用彗星能量复活其躯壳，却酿成失控吞噬森林的灾难"
+      },
+      {
+        "type": "movie",
+        "title": "剧场版《光环的超魔神 胡帕》",
+        "year": 2015,
+        "roleNote": "以原始回归形态在沙漠上空掀起滚烫岩浆攻势"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 红宝石 / 终极红宝石》",
+        "year": 2002,
+        "roleNote": "熔岩队企图唤醒以扩张陆地的封面超古代神兽"
+      }
+    ]
+  },
+  {
+    "slug": "rayquaza",
+    "dexNumber": 384,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《裂空的访问者 代欧奇希斯》",
+        "year": 2004,
+        "roleNote": "居于臭氧层的天空霸主，因领地遭外来天体入侵而与宇宙访客激战至拉鲁斯市"
+      },
+      {
+        "type": "movie",
+        "title": "剧场版《光环的超魔神 胡帕》",
+        "year": 2015,
+        "roleNote": "以稀有黑色异色姿态超进化登场，镇压失控的超古代与时空神兽"
+      },
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 地平线》",
+        "year": 2023,
+        "roleNote": "贯穿主线的神秘黑色六英雄首领"
+      }
+    ]
+  },
+  {
+    "slug": "jirachi",
+    "dexNumber": 385,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《七夜的许愿星 基拉祈》",
+        "year": 2003,
+        "roleNote": "每逢千年彗星降临才苏醒七天，与小胜度过难忘的一周并施展毁灭愿望平息危机"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 红宝石·蓝宝石》",
+        "year": 2002,
+        "roleNote": "头顶贴有三张许愿笺的丰缘幻之宝可梦"
+      }
+    ]
+  },
+  {
+    "slug": "deoxys",
+    "dexNumber": 386,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《裂空的访问者 代欧奇希斯》",
+        "year": 2004,
+        "roleNote": "乘陨石降临极地的宇宙访客，为寻找失散同伴而自由切换攻击与防御形态"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 终极红宝石·始源蓝宝石》",
+        "year": 2014,
+        "roleNote": "在德尔塔篇中藏身逼近星球的巨型陨石内与玩家决战"
+      }
+    ]
+  },
+  {
+    "slug": "infernape",
+    "dexNumber": 392,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 钻石&珍珠》",
+        "year": 2010,
+        "roleNote": "曾遭真司嫌弃抛弃，经主角悉心培育后彻底掌控失控猛火，在铃兰大会上演热血复仇战"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 钻石·珍珠》",
+        "year": 2006,
+        "roleNote": "神奥地区火系初始伙伴的最终进化形"
+      }
+    ]
+  },
+  {
+    "slug": "piplup",
+    "dexNumber": 393,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 钻石&珍珠》",
+        "year": 2006,
+        "roleNote": "小光傲娇又爱出风头的招牌搭档，因坚持不愿进化而长期佩戴不变之石"
+      },
+      {
+        "type": "movie",
+        "title": "剧场版《骑拉帝纳与冰空的花束 谢米》",
+        "year": 2008,
+        "roleNote": "在反转世界与冰川冒险中与伙伴互怼却默契十足"
+      }
+    ]
+  },
+  {
+    "slug": "garchomp",
+    "dexNumber": 445,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 钻石&珍珠 / 旅途》",
+        "year": 2007,
+        "roleNote": "神奥冠军竹兰纵横多年的绝对王牌，压迫感十足的陆地霸主"
+      },
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 XY》",
+        "year": 2013,
+        "roleNote": "在密阿雷市棱镜塔屋顶暴走后被主角冒死安抚的布拉塔诺博士伙伴"
+      }
+    ]
+  },
+  {
+    "slug": "lucario",
+    "dexNumber": 448,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《梦幻与波导的勇者 路卡利欧》",
+        "year": 2005,
+        "roleNote": "被封印在手杖中千年的波导战士，解开对主君亚朗的误会后牺牲自我拯救世界初始之树"
+      },
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 旅途》",
+        "year": 2020,
+        "roleNote": "从蛋开始与主角以波导共鸣成长，凭超进化与巨型波导弹成为世界冠军阵中核心"
+      }
+    ]
+  },
+  {
+    "slug": "rotom",
+    "dexNumber": 479,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 太阳&月亮》",
+        "year": 2016,
+        "roleNote": "钻进电子图鉴里的话痨导航助手，热衷推理剧且经常拍照记录冒险"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 剑·盾 / 朱·紫》",
+        "year": 2019,
+        "roleNote": "附身于智能手机、自行车与无人机中，成为现代宝可梦世界不可或缺的科技搭档"
+      }
+    ]
+  },
+  {
+    "slug": "dialga",
+    "dexNumber": 483,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《决战时空之塔 帝牙卢卡VS帕路奇亚VS达克莱伊》",
+        "year": 2007,
+        "roleNote": "掌管时间的神明，与空间之神在次空间激战波及白杨镇"
+      },
+      {
+        "type": "movie",
+        "title": "剧场版《阿尔宙斯 超克的时空》",
+        "year": 2009,
+        "roleNote": "将主角一行送往数千年前的古代米季纳以改写悲剧历史"
+      }
+    ]
+  },
+  {
+    "slug": "palkia",
+    "dexNumber": 484,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《决战时空之塔 帝牙卢卡VS帕路奇亚VS达克莱伊》",
+        "year": 2007,
+        "roleNote": "负伤逃入白杨镇并用空间障壁封锁整座城镇，最终听闻奥拉席翁乐章恢复理智"
+      },
+      {
+        "type": "movie",
+        "title": "剧场版《阿尔宙斯 超克的时空》",
+        "year": 2009,
+        "roleNote": "与时间、反转世界之神联手阻挡创世神降下的怒火"
+      }
+    ]
+  },
+  {
+    "slug": "regigigas",
+    "dexNumber": 486,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《骑拉帝纳与冰空的花束 谢米》",
+        "year": 2008,
+        "roleNote": "自古代神殿苏醒，在众象牙猪协助下以双臂死死抵住即将倾覆的巨型冰川"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 钻石·珍珠》",
+        "year": 2006,
+        "roleNote": "沉睡在雪峰神殿最深处、传说曾用绳索拖动大陆的巨人首领"
+      }
+    ]
+  },
+  {
+    "slug": "giratina",
+    "dexNumber": 487,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《骑拉帝纳与冰空的花束 谢米》",
+        "year": 2008,
+        "roleNote": "栖息于反转世界的孤高守护者，因时空大战污染家园而追击空间之神"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 白金 / 传说 阿尔宙斯》",
+        "year": 2008,
+        "roleNote": "毁坏的世界霸主，拥有另类与起源两种形态切换"
+      }
+    ]
+  },
+  {
+    "slug": "manaphy",
+    "dexNumber": 490,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《苍海的王子 玛纳霏》",
+        "year": 2006,
+        "roleNote": "破壳后把小遥当成妈妈，学会心灵互换并在海之神殿沉没危机中拯救沧海"
+      },
+      {
+        "type": "game",
+        "title": "衍生《宝可梦巡护员》",
+        "year": 2006,
+        "roleNote": "通过特别任务保护其神秘蓝蛋并传送至第四世代正作"
+      }
+    ]
+  },
+  {
+    "slug": "darkrai",
+    "dexNumber": 491,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《决战时空之塔 帝牙卢卡VS帕路奇亚VS达克莱伊》",
+        "year": 2007,
+        "roleNote": "长期被镇民误解为噩梦灾星，却为了守护爱丽丝庭园独自硬抗时空双神直至消散"
+      },
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 钻石&珍珠》",
+        "year": 2010,
+        "roleNote": "神兽男达克多的首发王牌，凭黑洞与食梦横扫神奥地区所有道馆"
+      }
+    ]
+  },
+  {
+    "slug": "shaymin",
+    "dexNumber": 492,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《骑拉帝纳与冰空的花束 谢米》",
+        "year": 2008,
+        "roleNote": "性格傲娇爱道谢的感恩精灵，吸收葛拉西蒂亚花香后化作天空形态展翅高飞"
+      },
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 太阳&月亮》",
+        "year": 2019,
+        "roleNote": "在阿罗拉花园与玛奥结缘，见证家人回忆后于花海告别"
+      }
+    ]
+  },
+  {
+    "slug": "arceus",
+    "dexNumber": 493,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《阿尔宙斯 超克的时空》",
+        "year": 2009,
+        "roleNote": "曾将生命宝玉借予人类却惨遭背叛，苏醒后执掌石板向现代米季纳降下制裁"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦传说 阿尔宙斯》",
+        "year": 2022,
+        "roleNote": "将主角召唤至古代洗翠地区并授予石板手机的创世神"
+      }
+    ]
+  },
+  {
+    "slug": "victini",
+    "dexNumber": 494,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《比克提尼与黑英雄 捷克罗姆 / 白英雄 莱希拉姆》",
+        "year": 2011,
+        "roleNote": "被结界困在艾茵多奥克城千年，喜爱马卡龙并能将无穷胜利能量分享给伙伴"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 黑·白》",
+        "year": 2010,
+        "roleNote": "合众图鉴编号 000 的特别幻之宝可梦，栖息于自由庭园岛灯塔"
+      }
+    ]
+  },
+  {
+    "slug": "zoroark",
+    "dexNumber": 571,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《幻影的霸者 索罗亚克》",
+        "year": 2010,
+        "roleNote": "为救出遭劫持的幼崽而被迫幻化成三圣兽袭击王冠市，母爱感人至深"
+      },
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 太阳&月亮》",
+        "year": 2019,
+        "roleNote": "格拉吉欧父亲留下的得力伙伴，凭借幻觉特性在联盟赛迷惑对手"
+      }
+    ]
+  },
+  {
+    "slug": "volcarona",
+    "dexNumber": 637,
+    "mediaAppearances": [
+      {
+        "type": "game",
+        "title": "正作《宝可梦 黑·白 / 黑2·白2》",
+        "year": 2010,
+        "roleNote": "沉睡在古代城堡深处的太阳化身，也是合众冠军阿戴克的代表性王牌"
+      },
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 超级愿望》",
+        "year": 2012,
+        "roleNote": "被盗猎者盯上的山谷守护神，洒下炽热鳞粉照亮寒夜"
+      }
+    ]
+  },
+  {
+    "slug": "reshiram",
+    "dexNumber": 643,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《比克提尼与白英雄 莱希拉姆》",
+        "year": 2011,
+        "roleNote": "追寻「真实」的白色巨龙，响应英雄信念平息大地之剑暴走"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 黑》",
+        "year": 2010,
+        "roleNote": "担任版本封面主角，在等离子团城堡与黑龙宿命对峙"
+      }
+    ]
+  },
+  {
+    "slug": "zekrom",
+    "dexNumber": 644,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《比克提尼与黑英雄 捷克罗姆》",
+        "year": 2011,
+        "roleNote": "守护「理想」的漆黑雷龙，与白龙协力将浮空城堡安稳归位"
+      },
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 超级愿望》第1集",
+        "year": 2010,
+        "roleNote": "在雷暴乌云中降临鹿子镇，一度吸收了主角搭档的电力"
+      }
+    ]
+  },
+  {
+    "slug": "kyurem",
+    "dexNumber": 646,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《酋雷姆VS圣剑士 凯路迪欧》",
+        "year": 2012,
+        "roleNote": "号称地上最强的冰之巨龙，可在战斗中自由切换焰白与暗黑两种形态考验圣剑士"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 黑2·白2》",
+        "year": 2012,
+        "roleNote": "被魁奇思利用基因之楔强行融合冰封合众城市的封面核心"
+      }
+    ]
+  },
+  {
+    "slug": "keldeo",
+    "dexNumber": 647,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《酋雷姆VS圣剑士 凯路迪欧》",
+        "year": 2012,
+        "roleNote": "年轻气盛的圣剑士见习生，克服恐惧觉醒觉悟形态并拔出神秘之剑拯救师父"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 剑·盾 冠之雪原》",
+        "year": 2020,
+        "roleNote": "在球湖湖畔与三剑客同行烹煮咖喱即可引其现身"
+      }
+    ]
+  },
+  {
+    "slug": "meloetta",
+    "dexNumber": 648,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 超级愿望》",
+        "year": 2012,
+        "roleNote": "长期隐身跟随主角旅行的歌姬，其古老旋律能解开海底遗迹现形镜封印"
+      },
+      {
+        "type": "movie",
+        "title": "剧场版短篇《美洛耶塔的闪亮音乐会》",
+        "year": 2012,
+        "roleNote": "在月光下切换歌声与舞步形态领衔盛大森林音乐会"
+      }
+    ]
+  },
+  {
+    "slug": "genesect",
+    "dexNumber": 649,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《神速的盖诺赛克特 超梦觉醒》",
+        "year": 2013,
+        "roleNote": "被等离子团改造复活的五只古代虫军团，红色首领率部寻找远古家园并与超梦高速激战"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 黑2·白2》",
+        "year": 2012,
+        "roleNote": "可通过更换背部卡带改变高科技光炮属性的幻之宝可梦"
+      }
+    ]
+  },
+  {
+    "slug": "greninja",
+    "dexNumber": 658,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 XY&Z》",
+        "year": 2015,
+        "roleNote": "与主角心意相通触发罕见羁绊现象，背负巨大水流手里剑成为卡洛斯篇绝对王牌"
+      },
+      {
+        "type": "movie",
+        "title": "剧场版《波尔凯尼恩与机巧的玛机雅娜》",
+        "year": 2016,
+        "roleNote": "在阿佐特王国上空以羁绊形态协同攻破空中要塞"
+      }
+    ]
+  },
+  {
+    "slug": "sylveon",
+    "dexNumber": 700,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 XY&Z》",
+        "year": 2016,
+        "roleNote": "莎莉娜的羞怯伙伴在舞会双打中因深厚羁绊进化，挥动缎带成为表演家主力"
+      },
+      {
+        "type": "movie",
+        "title": "剧场版短篇《皮卡丘与伊布好朋友》",
+        "year": 2013,
+        "roleNote": "作为妖精属性新世代家族成员首次在大银幕亮相"
+      }
+    ]
+  },
+  {
+    "slug": "xerneas",
+    "dexNumber": 716,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《破坏之茧与蒂安希》",
+        "year": 2014,
+        "roleNote": "森林中散播七彩生命气息的永恒之神，赐予矿国公主制造神圣钻石的妖精气场"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 X》",
+        "year": 2013,
+        "roleNote": "沉睡成大树形态千年的版本封面传说宝可梦"
+      }
+    ]
+  },
+  {
+    "slug": "yveltal",
+    "dexNumber": 717,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《破坏之茧与蒂安希》",
+        "year": 2014,
+        "roleNote": "被唤醒后展翼释放死亡之翼将整片森林化作石雕的破坏神"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 Y》",
+        "year": 2013,
+        "roleNote": "在闪焰队秘密基地被当作最终兵器能源的封面传说宝可梦"
+      }
+    ]
+  },
+  {
+    "slug": "zygarde",
+    "dexNumber": 718,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 XY&Z》",
+        "year": 2015,
+        "roleNote": "以可爱小软核形态随柚丽嘉旅行，在密阿雷市终极危机中汇聚全球细胞化作完全体平定巨石"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 太阳·月亮 / 传说 Z-A》",
+        "year": 2016,
+        "roleNote": "监视卡洛斯生态系统秩序的细胞集合体守护神"
+      }
+    ]
+  },
+  {
+    "slug": "diancie",
+    "dexNumber": 719,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《破坏之茧与蒂安希》",
+        "year": 2014,
+        "roleNote": "钻石矿国温柔高贵的公主，为拯救濒临枯竭的圣钻踏上寻找生命之神的旅程并觉醒超进化"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 X·Y》",
+        "year": 2014,
+        "roleNote": "由小碎钻突发变异诞生的卡洛斯幻之宝可梦"
+      }
+    ]
+  },
+  {
+    "slug": "hoopa",
+    "dexNumber": 720,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《光环的超魔神 胡帕》",
+        "year": 2015,
+        "roleNote": "爱吃甜甜圈、能用金环「捞」来万物的顽皮精灵，在荒漠市与自身失控解放的影子对决"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 终极红宝石·始源蓝宝石》",
+        "year": 2015,
+        "roleNote": "通过惩戒之壶可在惩戒与解放两种形态间切换的幻之宝可梦"
+      }
+    ]
+  },
+  {
+    "slug": "volcanion",
+    "dexNumber": 721,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《波尔凯尼恩与机巧的玛机雅娜》",
+        "year": 2016,
+        "roleNote": "嘴硬心软、极其讨厌人类的蒸汽守护者，因意外被磁力手环与主角铐在一起而并肩拯救人造人伙伴"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 X·Y》",
+        "year": 2016,
+        "roleNote": "罕见的水与火复合属性幻之宝可梦"
+      }
+    ]
+  },
+  {
+    "slug": "rowlet",
+    "dexNumber": 722,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 太阳&月亮》",
+        "year": 2016,
+        "roleNote": "爱钻进主角书包呼呼大睡的圆滚滚萌宠，甚至吞下不变之石并在阿罗拉联盟搞笑立大功"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 太阳·月亮 / 传说 阿尔宙斯》",
+        "year": 2016,
+        "roleNote": "同时担任阿罗拉与洗翠两个时代初始伙伴的人气草系代表"
+      }
+    ]
+  },
+  {
+    "slug": "lycanroc",
+    "dexNumber": 745,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 太阳&月亮》",
+        "year": 2017,
+        "roleNote": "在绿闪夕阳下罕见进化为黄昏模样，并在阿罗拉首届联盟决赛为小智拿下首座正式冠军奖杯"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 究极之日·究极之月》",
+        "year": 2017,
+        "roleNote": "依据进化时段分化为白昼、黑夜与黄昏三种形态"
+      }
+    ]
+  },
+  {
+    "slug": "mimikyu",
+    "dexNumber": 778,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 太阳&月亮》",
+        "year": 2016,
+        "roleNote": "武藏在阿罗拉收服的幽灵强敌，对黄色电鼠抱有极深执念，连破画皮后都令人胆寒"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 太阳·月亮》",
+        "year": 2016,
+        "roleNote": "在超值超市旧址试炼中担任霸主，身披破布却拥有官方专属主题曲的人气明星"
+      }
+    ]
+  },
+  {
+    "slug": "solgaleo",
+    "dexNumber": 791,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 太阳&月亮》",
+        "year": 2017,
+        "roleNote": "由主角一路照料的爱吃星空糖小星云最终进化而成，开启究极之洞前往异界救人"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 太阳》",
+        "year": 2016,
+        "roleNote": "吞噬太阳的使者，担任版本封面传说宝可梦"
+      }
+    ]
+  },
+  {
+    "slug": "lunala",
+    "dexNumber": 792,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 太阳&月亮》",
+        "year": 2018,
+        "roleNote": "从究极之洞现身迎战光辉大神，与日神协力照耀阿罗拉天空"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 月亮》",
+        "year": 2016,
+        "roleNote": "邀引月亮的使者，担任版本封面传说宝可梦"
+      }
+    ]
+  },
+  {
+    "slug": "necrozma",
+    "dexNumber": 800,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 太阳&月亮》",
+        "year": 2018,
+        "roleNote": "被称为光辉大神，失去光芒陷入狂躁后借助阿罗拉众人的 Z 力量重现璀璨究极形态"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 究极之日·究极之月》",
+        "year": 2017,
+        "roleNote": "在究极巨塔之巅展开高难度决战的核心传说宝可梦"
+      }
+    ]
+  },
+  {
+    "slug": "magearna",
+    "dexNumber": 801,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《波尔凯尼恩与机巧的玛机雅娜》",
+        "year": 2016,
+        "roleNote": "五百年前由科学巨匠打造的机巧少女，体内的魂心成为阴谋家企图启动天空要塞的关键"
+      },
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 太阳&月亮》",
+        "year": 2019,
+        "roleNote": "莉莉艾父亲留下的沉睡人偶，被真情唤醒后踏上寻父之旅"
+      }
+    ]
+  },
+  {
+    "slug": "marshadow",
+    "dexNumber": 802,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《就决定是你了！》",
+        "year": 2017,
+        "roleNote": "潜伏于影中的虹之勇者引导者与考验者，在羽毛被黑暗侵蚀时现身制裁"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 太阳·月亮》",
+        "year": 2017,
+        "roleNote": "独一无二的格斗与幽灵双属性幻之宝可梦"
+      }
+    ]
+  },
+  {
+    "slug": "zeraora",
+    "dexNumber": 807,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《大家的故事》",
+        "year": 2018,
+        "roleNote": "曾因人类贪欲而对人类抱有戒心的山林守护者，最终以电光迅雷之势协同扑灭风来城大火"
+      },
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 太阳&月亮》",
+        "year": 2018,
+        "roleNote": "在平行世界毁灭的阿罗拉中作为孤高战友与主角并肩对抗恶食大王"
+      }
+    ]
+  },
+  {
+    "slug": "cinderace",
+    "dexNumber": 815,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 旅途》",
+        "year": 2020,
+        "roleNote": "小豪从伽勒尔相遇起一路培养的初始搭档，擅长踢出炽热火球并掌握超极巨化"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 剑·盾》",
+        "year": 2019,
+        "roleNote": "以足球前锋为灵感设计的伽勒尔火系最终进化形"
+      }
+    ]
+  },
+  {
+    "slug": "dragapult",
+    "dexNumber": 887,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 旅途》",
+        "year": 2022,
+        "roleNote": "无敌冠军丹帝的八大师赛核心主力，能将头上的幼体像导弹般高速发射"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 剑·盾》",
+        "year": 2019,
+        "roleNote": "伽勒尔地区超高速龙与幽灵双属性准传说代表"
+      }
+    ]
+  },
+  {
+    "slug": "zacian",
+    "dexNumber": 888,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 旅途》",
+        "year": 2020,
+        "roleNote": "从微寐森林幻影苏醒，衔起朽剑化作剑之王姿态协助平定闇夜灾难"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 剑》",
+        "year": 2019,
+        "roleNote": "担任版本封面英雄，以斩断极巨化风暴的巨兽斩闻名"
+      }
+    ]
+  },
+  {
+    "slug": "zamazenta",
+    "dexNumber": 889,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 旅途》",
+        "year": 2020,
+        "roleNote": "与剑之王一同守护伽勒尔的盾之英雄，以坚不可摧的盾牌抵挡无极光束"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 盾》",
+        "year": 2019,
+        "roleNote": "装备朽盾化作盾之王姿态的版本封面传说宝可梦"
+      }
+    ]
+  },
+  {
+    "slug": "eternatus",
+    "dexNumber": 890,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 旅途》",
+        "year": 2020,
+        "roleNote": "两万年前坠落伽勒尔的陨石之灾，引发闇夜极巨化暴走后被双狼英雄与主角联手压制"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 剑·盾》",
+        "year": 2019,
+        "roleNote": "极巨化能量源头，拥有种族值破千的无极巨化 Boss 形态"
+      }
+    ]
+  },
+  {
+    "slug": "zarude",
+    "dexNumber": 893,
+    "mediaAppearances": [
+      {
+        "type": "movie",
+        "title": "剧场版《皮卡丘和可可的冒险》",
+        "year": 2020,
+        "roleNote": "系着粉色披风脱离族群，独自在奥可雅森林抚养人类孤儿长大的「阿爸」"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 剑·盾》",
+        "year": 2020,
+        "roleNote": "擅长用藤蔓在密林高速穿梭的伽勒尔幻之宝可梦"
+      }
+    ]
+  },
+  {
+    "slug": "sprigatito",
+    "dexNumber": 906,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 地平线》",
+        "year": 2023,
+        "roleNote": "新一代主角莉可的初始搭档，起初高冷怕生，逐渐与少女建立深厚信任"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 朱·紫》",
+        "year": 2022,
+        "roleNote": "帕底亚地区散发香甜草香的草系初始伙伴"
+      }
+    ]
+  },
+  {
+    "slug": "fuecoco",
+    "dexNumber": 909,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 地平线》",
+        "year": 2023,
+        "roleNote": "罗伊的搭档，喜爱唱歌跳舞且憧憬成为强大帅气的火焰强者"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 朱·紫》",
+        "year": 2022,
+        "roleNote": "帕底亚地区贪吃又悠闲的火系初始伙伴"
+      }
+    ]
+  },
+  {
+    "slug": "ceruledge",
+    "dexNumber": 937,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 地平线》",
+        "year": 2023,
+        "roleNote": "探索队干部艾梅吉奥的王牌剑士，双臂燃起苍蓝怨火与船长搭档多次交锋"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 紫》",
+        "year": 2022,
+        "roleNote": "需用咒术之铠在版本中专属进化的火与幽灵骑士"
+      }
+    ]
+  },
+  {
+    "slug": "tinkaton",
+    "dexNumber": 959,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 地平线》",
+        "year": 2023,
+        "roleNote": "小点队伍中热爱收集废铁锻造巨锤的娇小大力士"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 朱·紫》",
+        "year": 2022,
+        "roleNote": "挥舞重达百公斤巨锤击落天空巨鸟的帕底亚超人气妖精钢战士"
+      }
+    ]
+  },
+  {
+    "slug": "gholdengo",
+    "dexNumber": 1000,
+    "mediaAppearances": [
+      {
+        "type": "game",
+        "title": "正作《宝可梦 朱·紫》",
+        "year": 2022,
+        "roleNote": "全国图鉴极具纪念意义的第 1000 号，需要集齐 999 枚硬币才能进化"
+      },
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 地平线》",
+        "year": 2024,
+        "roleNote": "踏着金币滑板疾驰、浑身金光闪闪的神秘宝藏精灵"
+      }
+    ]
+  },
+  {
+    "slug": "koraidon",
+    "dexNumber": 1007,
+    "mediaAppearances": [
+      {
+        "type": "game",
+        "title": "正作《宝可梦 朱》",
+        "year": 2022,
+        "roleNote": "坠落海滩、嗜好三明治的古代坐骑伙伴，一路吞食秘传调味料恢复奔跑滑翔之力并决战第零区"
+      },
+      {
+        "type": "anime",
+        "title": "动画《帕底亚的课后时光》",
+        "year": 2023,
+        "roleNote": "作为橘子学院传说中的古代翼龙在宣传短片与主线故事中登场"
+      }
+    ]
+  },
+  {
+    "slug": "miraidon",
+    "dexNumber": 1008,
+    "mediaAppearances": [
+      {
+        "type": "game",
+        "title": "正作《宝可梦 紫》",
+        "year": 2022,
+        "roleNote": "来自未来的科技感坐骑伙伴，与主角共享三明治并在帕底亚巨坑夺回领地"
+      },
+      {
+        "type": "anime",
+        "title": "动画《帕底亚的课后时光》",
+        "year": 2023,
+        "roleNote": "葡萄学院背景下疾驰于帕底亚荒野的未来电龙"
+      }
+    ]
+  },
+  {
+    "slug": "ogerpon",
+    "dexNumber": 1017,
+    "mediaAppearances": [
+      {
+        "type": "game",
+        "title": "正作《宝可梦 朱·紫 碧之假面》",
+        "year": 2023,
+        "roleNote": "在北上乡被长期误传为「鬼」的羞怯精灵，戴上四副面具即可切换属性并在祭典重拾笑容"
+      },
+      {
+        "type": "other",
+        "title": "官方宣传短片《北上乡的鬼怪传说》",
+        "year": 2023,
+        "roleNote": "以绘本风格讲述其与人类挚友及四副面具的感人往事"
+      }
+    ]
+  },
+  {
+    "slug": "terapagos",
+    "dexNumber": 1024,
+    "mediaAppearances": [
+      {
+        "type": "anime",
+        "title": "动画《宝可梦 地平线》",
+        "year": 2023,
+        "roleNote": "原本沉睡在莉可的神秘吊坠之中，苏醒后引领飞升伏特攻击队踏上寻找乐土拉克亚的冒险"
+      },
+      {
+        "type": "game",
+        "title": "正作《宝可梦 朱·紫 蓝之圆盘》",
+        "year": 2023,
+        "roleNote": "沉睡于第零区最深处的太晶化现象源头，拥有星晶形态"
+      }
+    ]
+  }
+]
