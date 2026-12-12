@@ -1,57 +1,94 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
+import {
+  DARK_SCHEME_QUERY,
+  THEME_COLORS,
+  readThemePreference,
+  resolveTheme,
+  writeThemePreference,
+  type KeyValueStore,
+  type ThemeMode,
+  type ThemePreference,
+} from './themePreference';
 
-export type ThemeMode = 'light' | 'dark';
-
-const THEME_STORAGE_KEY = 'pokemon_guess_theme';
+export type { ThemeMode, ThemePreference } from './themePreference';
 
 interface ThemeContextValue {
+  /** The theme on screen. */
   readonly theme: ThemeMode;
-  readonly setTheme: (next: ThemeMode) => void;
+  /** What the visitor chose; 'system' follows the operating system. */
+  readonly preference: ThemePreference;
+  readonly setPreference: (next: ThemePreference) => void;
+  /** Switches to the other theme and remembers it as an explicit choice. */
   readonly toggleTheme: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-function readInitialTheme(): ThemeMode {
-  if (typeof window === 'undefined') {
-    return 'light';
-  }
+function browserStorage(): KeyValueStore | null {
   try {
-    const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-    if (stored === 'dark' || stored === 'light') {
-      return stored;
-    }
+    return typeof window === 'undefined' ? null : window.localStorage;
   } catch {
-    // Ignore storage failures
+    return null;
   }
-  return 'light';
+}
+
+function darkSchemeQuery(): MediaQueryList | null {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return null;
+  }
+  return window.matchMedia(DARK_SCHEME_QUERY);
+}
+
+function subscribeToSystemScheme(onChange: () => void): () => void {
+  const query = darkSchemeQuery();
+  if (!query) {
+    return () => undefined;
+  }
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+}
+
+function systemPrefersDark(): boolean {
+  return darkSchemeQuery()?.matches ?? false;
+}
+
+function serverPrefersDark(): boolean {
+  return false;
 }
 
 export function ThemeProvider({ children }: { readonly children: ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeMode>(readInitialTheme);
+  const [preference, setPreference] = useState<ThemePreference>(() => readThemePreference(browserStorage()));
+  const prefersDark = useSyncExternalStore(subscribeToSystemScheme, systemPrefersDark, serverPrefersDark);
+  const theme = resolveTheme(preference, prefersDark);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {
-      // Ignore storage failures
-    }
+    writeThemePreference(browserStorage(), preference);
+  }, [preference]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[theme]);
   }, [theme]);
 
-  const setTheme = useCallback((next: ThemeMode) => {
-    setThemeState(next);
-  }, []);
-
   const toggleTheme = useCallback(() => {
-    setThemeState((prev) => (prev === 'light' ? 'dark' : 'light'));
-  }, []);
+    setPreference(theme === 'dark' ? 'light' : 'dark');
+  }, [theme]);
 
-  return (
-    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
-      {children}
-    </ThemeContext.Provider>
+  const value = useMemo(
+    () => ({ theme, preference, setPreference, toggleTheme }),
+    [theme, preference, toggleTheme],
   );
+
+  return <ThemeContext value={value}>{children}</ThemeContext>;
 }
 
 export function useTheme(): ThemeContextValue {

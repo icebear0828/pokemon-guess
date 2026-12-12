@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AuthUser } from '@pokemon/shared';
 import { ThemeProvider } from '../src/shared/theme/ThemeProvider';
+import { THEME_STORAGE_KEY } from '../src/shared/theme/themePreference';
 import { EditorialHeader } from '../src/shared/ui/EditorialHeader';
 
 describe('EditorialHeader & ThemeProvider', () => {
@@ -31,7 +32,7 @@ describe('EditorialHeader & ThemeProvider', () => {
     fireEvent.click(toggleBtn);
 
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
-    expect(window.localStorage.getItem('pokemon_guess_theme')).toBe('dark');
+    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark');
 
     const toggleBackBtn = screen.getByRole('button', { name: /切换日间画册主题/ });
     fireEvent.click(toggleBackBtn);

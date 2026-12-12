@@ -1,230 +1,332 @@
-@import "tailwindcss";
+/*
+ * 宝可梦猜猜看 · design tokens for ② 显影标本.
+ * Source of truth: the canvas boards 设计规范 · 基础 / 组件 / 布局与无障碍.
+ *
+ * 明室 (light) is the default and [data-theme='dark'] is 暗房. index.html sets the
+ * attribute before the first paint; ThemeProvider keeps it in step afterwards.
+ *
+ * What this gives components:
+ *   colours      bg-paper, bg-card, text-ink-3, text-vermilion-ink, border-ink/12 …
+ *                (rules and outlines are ink at 12–26%, so they flip with the theme)
+ *   families     font-serif (宋体, content) · font-sans (黑体, UI) · font-mono (numbers)
+ *                · font-display (Latin numerals and names)
+ *   type scale   text-card-title, text-value, text-meta … set size, line height,
+ *                weight and tracking; pair each with the family noted beside it
+ *   shape        rounded-card, rounded-control, rounded-chip …
+ *   depth        shadow-card, shadow-pop, shadow-lens, shadow-film, shadow-press, shadow-bar
+ *   motion       ease-stamp, plus --dur-* / --delay-* for keyframes
+ *   breakpoints  narrow: ≥600 (窄屏) · mid: ≥900 (中屏) · wide: ≥1200 (宽屏); phones are the base
+ * Spacing stays on Tailwind's 4px scale, which is the spec's --space-* scale exactly.
+ */
+@import 'tailwindcss';
+@import './legacy.css';
 
-:root,
-[data-theme='light'] {
-  --bg-canvas: #faf7f0;
-  --bg-dot: #e2dac9;
-  --bg-card: #ffffff;
-  --bg-card-subtle: #f4efe4;
-  --bg-card-hover: #fbf8f1;
-  --bg-header: #fdfbf6;
-  --border-strong: #1c1917;
-  --border-soft: #d6cfc2;
-  --border-muted: #e7e0d2;
-  --ink-primary: #1c1917;
-  --ink-secondary: #57534e;
-  --ink-muted: #78716c;
-  --ink-inverse: #faf7f0;
-  --accent-vermilion: #e3350d;
-  --accent-vermilion-hover: #c52a08;
-  --accent-vermilion-soft: #fdece8;
-  --accent-vermilion-border: #f3b5a7;
-  --accent-brass: #b45309;
-  --accent-brass-soft: #fef3c7;
-  --accent-brass-border: #eab308;
-  --accent-emerald: #047857;
-  --accent-emerald-soft: #d1fae5;
-  --accent-emerald-border: #34d399;
-  --accent-indigo: #4f46e5;
-  --accent-indigo-soft: #eef2ff;
-  --shadow-editorial: 3px 3px 0px #1c1917;
-  --shadow-editorial-sm: 2px 2px 0px #1c1917;
-  --shadow-editorial-soft: 0 2px 0 #d6cfc2, 0 10px 24px -16px rgba(28, 25, 23, 0.18);
-  --specimen-mat: radial-gradient(circle at 50% 46%, #fffdf8 0%, #f5efe1 56%, #e7deca 100%);
-  --specimen-mat-won: radial-gradient(circle at 50% 46%, #fffef7 0%, #ecfdf5 55%, #d6efe3 100%);
-  --specimen-mat-lost: radial-gradient(circle at 50% 46%, #fffdf9 0%, #fef2f2 58%, #f2dede 100%);
-  --specimen-grid: rgba(28, 25, 23, 0.06);
-  --redacted-bg: #1c1917;
-  --redacted-fg: #faf7f0;
-  color-scheme: light;
+/*
+ * Metric-matched fallbacks, so text does not reflow when the web fonts arrive.
+ * Computed from the font files: hhea metrics, and the average advance over digits
+ * and Pokémon names. The CJK families need none: CJK glyphs are all 1em wide and
+ * every line height in the scale is explicit, so swapping them moves no line.
+ */
+@font-face {
+  font-family: 'Instrument Serif Fallback';
+  src: local('Times New Roman'), local('TimesNewRomanPSMT');
+  size-adjust: 80.03%;
+  ascent-override: 123.71%;
+  descent-override: 38.74%;
+  line-gap-override: 0%;
 }
 
-[data-theme='dark'] {
-  --bg-canvas: #151311;
-  --bg-dot: #29241f;
-  --bg-card: #1f1c19;
-  --bg-card-subtle: #282420;
-  --bg-card-hover: #2d2823;
-  --bg-header: #1a1714;
-  --border-strong: #d8cfc0;
-  --border-soft: #3d362f;
-  --border-muted: #2e2923;
-  --ink-primary: #f5f0e6;
-  --ink-secondary: #c9c0b2;
-  --ink-muted: #988f82;
-  --ink-inverse: #151311;
-  --accent-vermilion: #ef4d28;
-  --accent-vermilion-hover: #f56542;
-  --accent-vermilion-soft: #3a1a13;
-  --accent-vermilion-border: #8b311d;
-  --accent-brass: #f59e0b;
-  --accent-brass-soft: #36270e;
-  --accent-brass-border: #8c6115;
-  --accent-emerald: #10b981;
-  --accent-emerald-soft: #0e2d22;
-  --accent-emerald-border: #1e6b50;
-  --accent-indigo: #818cf8;
-  --accent-indigo-soft: #232445;
-  --shadow-editorial: 3px 3px 0px #090807;
-  --shadow-editorial-sm: 2px 2px 0px #090807;
-  --shadow-editorial-soft: 0 2px 0 #0b0908, 0 12px 26px -16px rgba(0, 0, 0, 0.65);
-  /* Warm archival specimen mounting plate stays brightly lit so #0F172A silhouettes keep museum-grade contrast */
-  --specimen-mat: radial-gradient(circle at 50% 46%, #f7f2e7 0%, #ebe4d5 58%, #d7cebc 100%);
-  --specimen-mat-won: radial-gradient(circle at 50% 46%, #f5fbf7 0%, #e1f2e8 58%, #cbe3d5 100%);
-  --specimen-mat-lost: radial-gradient(circle at 50% 46%, #faf3f2 0%, #efe0de 58%, #dec9c6 100%);
-  --specimen-grid: rgba(28, 25, 23, 0.08);
-  --redacted-bg: #f5f0e6;
-  --redacted-fg: #151311;
-  color-scheme: dark;
+@font-face {
+  font-family: 'IBM Plex Mono Fallback';
+  src: local('Courier New'), local('CourierNewPSMT');
+  size-adjust: 99.98%;
+  ascent-override: 102.52%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
 }
 
-@keyframes card-unfold {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
+/* static: emit every token as a CSS variable, used or not, so 暗房 can override them. */
+@theme static {
+  /* Colour · 明室 */
+  --color-paper: #F3F1EB; /* page, under the paper grain */
+  --color-card: #FFFEFA; /* identification card, answer bar */
+  --color-raised: #FFFFFF; /* popovers, secondary buttons */
+  --color-well: #F5F2EA; /* hovered option, pressed secondary button */
+  --color-ink: #16150F; /* headings, body, primary button */
+  --color-ink-2: #2C2A23; /* long serif passages */
+  --color-ink-3: #5C5A52; /* secondary text, meta */
+  --color-ink-4: #6A675E; /* small Latin labels, numbers, stat labels */
+  --color-ink-5: #77746A; /* locked labels, placeholders: on the card only */
+  --color-vermilion: #D9381E; /* focus ring, next frame, highlight bars: never text on paper */
+  --color-vermilion-ink: #B8331A; /* small vermilion text */
+  --color-score: #C2361B; /* the +600 on the reveal */
+  --color-grease: #E2401C; /* grease-pencil circles and crosses on the film */
+  --color-seal-light: #DE4628; /* seal ink, light end of the gradient */
+  --color-seal: #C9351A;
+  --color-seal-deep: #B72D15;
+  --color-seal-ink: #FFF5EC; /* characters cut into the seal */
+  --color-film: #25241F; /* film base, top of the gradient */
+  --color-film-end: #171612; /* film base, bottom */
+  --color-film-frame: #0B0A08; /* frames not yet developed */
+  --color-print: #ECE9E1; /* developed frames on the contact print */
+  --color-amber: #F4A940; /* score of the current frame */
+  --color-amber-dim: #B39A68; /* scores of later frames */
+  --color-film-muted: #918C7F; /* frame numbers, used scores */
+  --color-engraving: #DCD8CD; /* lettering on the lens ring */
+
+  /* Families */
+  --font-serif: "Noto Serif SC Variable", "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+  --font-sans: "Noto Sans SC Variable", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "IBM Plex Mono Fallback", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: "Instrument Serif", "Instrument Serif Fallback", "Times New Roman", serif;
+
+  /* Type scale, desktop. Phones override below 600px. [family] */
+  --text-points: 54px; /* 得分 [display] */
+  --text-points--line-height: 50px;
+  --text-points--font-weight: 400;
+  --text-name-xl: 38px; /* 揭晓名称 [serif] */
+  --text-name-xl--line-height: 46px;
+  --text-name-xl--font-weight: 900;
+  --text-name-xl--letter-spacing: 0.04em;
+  --text-numeral: 38px; /* 种族值总和 [display] */
+  --text-numeral--line-height: 30px;
+  --text-numeral--font-weight: 400;
+  --text-name-input: 28px; /* 名称输入, field 54 high [serif] */
+  --text-name-input--line-height: 36px;
+  --text-name-input--font-weight: 700;
+  --text-card-title: 22px; /* 卡片标题 [serif] */
+  --text-card-title--line-height: 28px;
+  --text-card-title--font-weight: 900;
+  --text-card-title--letter-spacing: 0.1em;
+  --text-latin: 22px; /* 学名, italic [display] */
+  --text-latin--line-height: 26px;
+  --text-latin--font-weight: 400;
+  --text-wordmark: 19px; /* 字标 [serif] */
+  --text-wordmark--line-height: 26px;
+  --text-wordmark--font-weight: 900;
+  --text-wordmark--letter-spacing: 0.08em;
+  --text-option: 17px; /* 候选名, row 50 high [serif] */
+  --text-option--line-height: 24px;
+  --text-option--font-weight: 700;
+  --text-value: 16px; /* 线索值 [serif] */
+  --text-value--line-height: 24px;
+  --text-value--font-weight: 700;
+  --text-lore: 14px; /* 描述正文, in ink-2 [serif] */
+  --text-lore--line-height: 23px;
+  --text-lore--font-weight: 500;
+  --text-button: 17px; /* 主按钮, 58 high [sans] */
+  --text-button--line-height: 24px;
+  --text-button--font-weight: 800;
+  --text-button--letter-spacing: 0.2em;
+  --text-button-2: 15px; /* 次按钮 · 链接 [sans] */
+  --text-button-2--line-height: 22px;
+  --text-button-2--font-weight: 700;
+  --text-nav: 15px; /* 导航, 44 high [sans] */
+  --text-nav--line-height: 22px;
+  --text-nav--font-weight: 500;
+  --text-label: 13px; /* 行标签 [sans] */
+  --text-label--line-height: 18px;
+  --text-label--font-weight: 700;
+  --text-body: 14px; /* 次要说明, in ink-3 [sans] */
+  --text-body--line-height: 22px;
+  --text-body--font-weight: 400;
+  --text-caption: 13px; /* 区块说明, in ink-3 [sans] */
+  --text-caption--line-height: 20px;
+  --text-caption--font-weight: 400;
+  --text-meta: 12px; /* 计数 · 日期, in ink-3 [mono] */
+  --text-meta--line-height: 18px;
+  --text-meta--font-weight: 400;
+  --text-stat: 12px; /* 六项数值 [mono] */
+  --text-stat--line-height: 15px;
+  --text-stat--font-weight: 500;
+  --text-tag: 11px; /* 六项标签 · 帧标签, in ink-4 [sans or mono] */
+  --text-tag--line-height: 14px;
+  --text-tag--font-weight: 400;
+  --text-film-label: 11px; /* 胶片帧号 [mono] */
+  --text-film-label--line-height: 14px;
+  --text-film-label--font-weight: 400;
+  --text-eyebrow: 10px; /* 英文小标, uppercase, aria-hidden [mono] */
+  --text-eyebrow--line-height: 14px;
+  --text-eyebrow--font-weight: 400;
+  --text-eyebrow--letter-spacing: 0.2em;
+  --text-eyebrow-row: 9.5px; /* 行英文小标, decorative only [mono] */
+  --text-eyebrow-row--line-height: 12px;
+  --text-eyebrow-row--font-weight: 400;
+  --text-eyebrow-row--letter-spacing: 0.18em;
+
+  /* Radii, named after what uses them */
+  --radius-redact: 1px; /* redaction bar */
+  --radius-frame: 2px; /* film frame */
+  --radius-strip: 3px; /* film strip */
+  --radius-seal: 5px;
+  --radius-card: 6px;
+  --radius-option: 8px; /* combobox option */
+  --radius-control: 12px; /* buttons, popovers */
+  --radius-chip: 999px; /* type chips, sign-in pill */
+
+  /* Depth. Tailwind writes shadow values into the utility, so each points at an
+     --elevation-* variable that 暗房 can override. */
+  --shadow-card: var(--elevation-card);
+  --shadow-pop: var(--elevation-pop);
+  --shadow-lens: var(--elevation-lens);
+  --shadow-film: var(--elevation-film);
+  --shadow-press: var(--elevation-press);
+  --shadow-bar: var(--elevation-bar);
+
+  /* Motion */
+  --ease-stamp: cubic-bezier(0.3, 1.5, 0.5, 1); /* seal: 1.8× down to 1 with a little bounce */
+
+  /* Breakpoints, phone first. Tailwind's sm/md/lg stay until the old components go. */
+  --breakpoint-narrow: 600px;
+  --breakpoint-mid: 900px;
+  --breakpoint-wide: 1200px;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+
+    --elevation-card: 0 0 0 1px rgba(40, 32, 16, 0.1), 0 2px 4px rgba(40, 32, 16, 0.04),
+      0 26px 50px -22px rgba(60, 45, 20, 0.3);
+    --elevation-pop: 0 0 0 1px rgba(22, 21, 15, 0.1), 0 22px 44px -14px rgba(40, 30, 10, 0.38);
+    --elevation-lens: 0 34px 64px -22px rgba(58, 44, 18, 0.42), 0 10px 20px -8px rgba(58, 44, 18, 0.24);
+    --elevation-film: 0 18px 30px -18px rgba(30, 24, 10, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    --elevation-press: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 22px -12px rgba(22, 21, 15, 0.7);
+    --elevation-bar: 0 -14px 30px -18px rgba(60, 45, 20, 0.35), 0 0 0 1px rgba(22, 21, 15, 0.08);
+
+    --dur-press: 120ms; /* button sinks 1px */
+    --dur-shake: 450ms; /* wrong guess: name field shakes ±9 → ±2px */
+    --dur-fade: 600ms; /* a newly unlocked clue row fades up 4px */
+    --dur-draw: 800ms; /* grease pencil circle / cross, after --delay-draw */
+    --dur-crossfade: 900ms; /* silhouette → 25% → 50% inside the lens */
+    --dur-develop: 1500ms; /* each new frame: flash .95 → 0, blur 7px → 0 */
+    --dur-reveal: 1800ms; /* full art develops from blurred and grey */
+    --dur-stamp: 550ms; /* the seal comes down, after --delay-stamp */
+    --delay-draw: 250ms;
+    --delay-stamp: 1100ms;
+
+    /* Paper grain: warm fractal noise, tiled seamlessly */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.22 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  /* 暗房: not an inverted 明室. The lens becomes a light table and silhouettes stay dark. */
+  [data-theme='dark'] {
+    color-scheme: dark;
+
+    --color-paper: #141310;
+    --color-card: #1E1D19;
+    --color-raised: #24231E;
+    --color-well: #2A2924;
+    --color-ink: #EDE9DF;
+    --color-ink-2: #D6D1C4;
+    --color-ink-3: #A9A396;
+    --color-ink-4: #9A9488;
+    --color-ink-5: #918B7E;
+    --color-vermilion: #F0603F;
+    --color-vermilion-ink: #F27A5C;
+    --color-score: #F26D4F;
+    --color-film: #2C2B26; /* a step lighter than the page, so the sprocket holes read */
+    --color-film-end: #22211C;
+    --color-print: #E0DCD2;
+    --color-film-muted: #9A9588;
+
+    /* Black shadows, roughly twice as strong; a light 1px ring stands in for the outline */
+    --elevation-card: 0 0 0 1px rgba(236, 233, 225, 0.08), 0 2px 4px rgba(0, 0, 0, 0.18),
+      0 26px 50px -22px rgba(0, 0, 0, 0.7);
+    --elevation-pop: 0 0 0 1px rgba(236, 233, 225, 0.08), 0 22px 44px -14px rgba(0, 0, 0, 0.85);
+    --elevation-lens: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 34px 64px -22px rgba(0, 0, 0, 0.8),
+      0 0 120px 0 rgba(255, 214, 150, 0.08);
+    --elevation-film: 0 0 0 1px rgba(236, 233, 225, 0.07), 0 18px 30px -18px rgba(0, 0, 0, 0.85),
+      inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    --elevation-press: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 22px -12px rgba(0, 0, 0, 0.85);
+    --elevation-bar: 0 -14px 30px -18px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(236, 233, 225, 0.08);
+
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.93 0 0 0 0 0.89 0 0 0 0 0.8 0 0 0 0.02 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  }
+
+  /* 手机: Chinese text stays at 12px or more, labels 11, digits 10, decorative Latin 8.5. */
+  @media (width < 600px) {
+    :root {
+      --text-points: 46px;
+      --text-points--line-height: 42px;
+      --text-name-xl: 32px;
+      --text-name-xl--line-height: 40px;
+      --text-numeral: 32px;
+      --text-numeral--line-height: 26px;
+      --text-name-input: 22px; /* field 48 high */
+      --text-name-input--line-height: 30px;
+      --text-card-title: 17px;
+      --text-card-title--line-height: 22px;
+      --text-latin: 19px;
+      --text-latin--line-height: 24px;
+      --text-wordmark: 16px;
+      --text-wordmark--line-height: 22px;
+      --text-option: 16px; /* row 48 high */
+      --text-option--line-height: 24px;
+      --text-value: 15px;
+      --text-value--line-height: 22px;
+      --text-lore: 13.5px;
+      --text-lore--line-height: 22px;
+      --text-button: 16px; /* 48 high */
+      --text-button--line-height: 24px;
+      --text-button-2: 14px; /* 44 high */
+      --text-button-2--line-height: 20px;
+      --text-label: 12.5px;
+      --text-label--line-height: 18px;
+      --text-body: 12.5px;
+      --text-body--line-height: 20px;
+      --text-caption: 12px;
+      --text-caption--line-height: 18px;
+      --text-stat: 11px;
+      --text-stat--line-height: 14px;
+      --text-film-label: 10px;
+      --text-film-label--line-height: 13px;
+      --text-eyebrow: 9px;
+      --text-eyebrow--line-height: 12px;
+      --text-eyebrow-row: 8.5px;
+      --text-eyebrow-row--line-height: 11px;
+    }
+  }
+
+  body {
+    background-color: var(--color-paper);
+    background-image: var(--grain);
+    background-size: 240px 240px;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* 安全灯: a faint red glow at the top right, only in the darkroom */
+  [data-theme='dark'] body {
+    background-image:
+      radial-gradient(410px 330px at calc(100% - 150px) 30px, rgba(226, 64, 28, 0.09), rgba(226, 64, 28, 0)),
+      var(--grain);
+    background-repeat: no-repeat, repeat;
+    background-size: auto, 240px 240px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-vermilion);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-vermilion) 20%, transparent);
   }
 }
 
-@keyframes specimen-reveal {
-  0% {
-    opacity: 0.25;
-    transform: scale(0.88);
-    filter: brightness(1.3);
+/* Motion becomes instant, not absent, so animationend still fires and end states hold. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
   }
-  70% {
-    opacity: 1;
-    transform: scale(1.03);
-    filter: brightness(1.04);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-    filter: brightness(1);
-  }
-}
-
-@keyframes stamp-press {
-  0% {
-    opacity: 0;
-    transform: scale(1.22) rotate(-9deg);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(-4deg);
-  }
-}
-
-body {
-  font-family:
-    'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', ui-sans-serif, system-ui,
-    -apple-system, sans-serif;
-  background-color: var(--bg-canvas);
-  color: var(--ink-primary);
-  transition: background-color 180ms ease, color 180ms ease;
-}
-
-.editorial-paper {
-  background-color: var(--bg-canvas);
-  background-image: radial-gradient(var(--bg-dot) 1px, transparent 1px);
-  background-size: 18px 18px;
-}
-
-.editorial-card {
-  background-color: var(--bg-card);
-  border: 1.5px solid var(--border-strong);
-  box-shadow: var(--shadow-editorial);
-}
-
-.editorial-card-soft {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-soft);
-  box-shadow: var(--shadow-editorial-soft);
-}
-
-.editorial-inset {
-  background-color: var(--bg-card-subtle);
-  border: 1px solid var(--border-soft);
-}
-
-.editorial-button-primary {
-  background-color: var(--accent-vermilion);
-  color: #ffffff;
-  border: 1.5px solid #1c1917;
-  box-shadow: 2px 2px 0px #1c1917;
-  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
-}
-
-.editorial-button-primary:hover:not(:disabled) {
-  background-color: var(--accent-vermilion-hover);
-  transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0px #1c1917;
-}
-
-.editorial-button-primary:active:not(:disabled) {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0px #1c1917;
-}
-
-.editorial-button-secondary {
-  background-color: var(--bg-card);
-  color: var(--ink-primary);
-  border: 1.5px solid var(--border-strong);
-  box-shadow: var(--shadow-editorial-sm);
-  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
-}
-
-.editorial-button-secondary:hover:not(:disabled) {
-  background-color: var(--bg-card-subtle);
-  transform: translate(-1px, -1px);
-}
-
-.editorial-button-secondary:active:not(:disabled) {
-  transform: translate(1px, 1px);
-  box-shadow: none;
-}
-
-.specimen-plate {
-  background-image:
-    linear-gradient(var(--specimen-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--specimen-grid) 1px, transparent 1px),
-    var(--specimen-mat);
-  background-size: 24px 24px, 24px 24px, 100% 100%;
-}
-
-.specimen-plate-won {
-  background-image:
-    linear-gradient(var(--specimen-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--specimen-grid) 1px, transparent 1px),
-    var(--specimen-mat-won);
-  background-size: 24px 24px, 24px 24px, 100% 100%;
-}
-
-.specimen-plate-lost {
-  background-image:
-    linear-gradient(var(--specimen-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--specimen-grid) 1px, transparent 1px),
-    var(--specimen-mat-lost);
-  background-size: 24px 24px, 24px 24px, 100% 100%;
-}
-
-.cinema-stub {
-  position: relative;
-  border: 1px dashed var(--border-soft);
-  background-color: var(--bg-card-subtle);
-}
-
-.animate-card-unfold {
-  animation: card-unfold 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.animate-specimen-reveal {
-  animation: specimen-reveal 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.animate-stamp-press {
-  animation: stamp-press 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
