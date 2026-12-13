@@ -1,6 +1,6 @@
-import { useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { ArrowRight, Flag, Lightbulb, Search, X } from 'lucide-react';
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import type { Generation, PokemonSearchItem } from '@pokemon/shared';
-import { Lightbulb, Search, Send } from 'lucide-react';
 import { filterPokemonCatalog } from '../../catalog/model/searchMatcher';
 import { formatDexNumber, formatGenerationRoman } from '../../../shared/lib/format';
 
@@ -10,6 +10,7 @@ interface GuessComposerProps {
   readonly allowedGenerations?: readonly Generation[];
   readonly isLoadingCatalog: boolean;
   readonly isSubmitting: boolean;
+  readonly isFinalGiveUp?: boolean;
   readonly hintLabel: string;
   readonly hintSubtext?: string;
   readonly onSubmitGuess: (slug: string) => void;
@@ -22,6 +23,7 @@ export function GuessComposer({
   allowedGenerations,
   isLoadingCatalog,
   isSubmitting,
+  isFinalGiveUp = false,
   hintLabel,
   hintSubtext,
   onSubmitGuess,
@@ -32,6 +34,7 @@ export function GuessComposer({
   const [isOpen, setIsOpen] = useState(false);
   const [highlightedIndex, setHighlightedIndex] = useState(0);
 
+  const navigated = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const listboxId = useId();
 
@@ -52,6 +55,7 @@ export function GuessComposer({
     if (isSubmitting) {
       return;
     }
+    navigated.current = false;
     setQuery('');
     setSelectedItem(null);
     setIsOpen(false);
@@ -60,6 +64,7 @@ export function GuessComposer({
   }
 
   function handlePickSuggestion(item: PokemonSearchItem) {
+    navigated.current = false;
     setSelectedItem(item);
     setQuery(item.nameZhHans);
     setIsOpen(false);
@@ -81,13 +86,16 @@ export function GuessComposer({
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.nativeEvent.isComposing || event.keyCode === 229) return;
     if (event.key === 'ArrowDown') {
       event.preventDefault();
-      if (!isOpen) {
+      if (!isOpen && query.trim()) {
         setIsOpen(true);
         return;
       }
       if (suggestions.length > 0) {
+        setIsOpen(true);
+        navigated.current = true;
         setHighlightedIndex((prev) => (prev + 1) % suggestions.length);
       }
       return;
@@ -95,11 +103,13 @@ export function GuessComposer({
 
     if (event.key === 'ArrowUp') {
       event.preventDefault();
-      if (!isOpen) {
+      if (!isOpen && query.trim()) {
         setIsOpen(true);
         return;
       }
       if (suggestions.length > 0) {
+        setIsOpen(true);
+        navigated.current = true;
         setHighlightedIndex((prev) => (prev - 1 + suggestions.length) % suggestions.length);
       }
       return;
@@ -112,6 +122,7 @@ export function GuessComposer({
 
     if (event.key === 'Enter') {
       event.preventDefault();
+      if (!query.trim() && !(isOpen && navigated.current)) return;
       if (isOpen && clampedIndex >= 0) {
         const target = suggestions[clampedIndex];
         if (target) {
@@ -128,154 +139,111 @@ export function GuessComposer({
     !isLoadingCatalog &&
     Boolean(
       (selectedItem && !excludedSlugs.has(selectedItem.slug)) ||
-        (query.trim().length > 0 && suggestions.length > 0),
+      (query.trim().length > 0 && suggestions.length > 0),
     );
 
+  const open = isOpen && !isLoadingCatalog;
+  useEffect(() => {
+    if (open && navigated.current) {
+      document
+        .getElementById(listboxId + '-' + clampedIndex)
+        ?.scrollIntoView?.({ block: 'nearest' });
+    }
+  }, [open, clampedIndex, listboxId]);
+
   return (
-    <div className="editorial-card space-y-2.5 rounded-2xl p-3">
-      <div className="relative">
-        <div
-          className="pointer-events-none absolute inset-y-0 left-3 flex items-center"
-          style={{ color: 'var(--ink-muted)' }}
-        >
-          <Search className="h-4 w-4" />
-        </div>
+    <div className="dock">
+      <div className="name-field">
+        <Search size={20} aria-hidden="true" />
         <input
           ref={inputRef}
-          type="text"
+          id={listboxId + '-input'}
           role="combobox"
           aria-label="搜索并猜测宝可梦"
-          aria-expanded={isOpen}
-          aria-controls={listboxId}
+          aria-controls={open ? listboxId : undefined}
+          aria-expanded={open}
           aria-autocomplete="list"
           aria-activedescendant={
-            isOpen && clampedIndex >= 0 ? `${listboxId}-opt-${clampedIndex}` : undefined
+            open && clampedIndex >= 0 ? listboxId + '-' + clampedIndex : undefined
           }
+          autoComplete="off"
           value={query}
           disabled={isSubmitting || isLoadingCatalog}
-          onFocus={() => setIsOpen(true)}
-          onBlur={() => {
-            window.setTimeout(() => setIsOpen(false), 120);
+          onFocus={() => {
+            navigated.current = false;
+            setIsOpen(Boolean(query.trim()) && !selectedItem);
           }}
-          onChange={(event) => {
-            setQuery(event.target.value);
+          onBlur={() => setIsOpen(false)}
+          onChange={(e) => {
+            navigated.current = false;
+            setQuery(e.target.value);
             setSelectedItem(null);
-            setIsOpen(true);
+            setIsOpen(Boolean(e.target.value.trim()));
             setHighlightedIndex(0);
           }}
           onKeyDown={handleKeyDown}
-          placeholder={
-            isLoadingCatalog
-              ? '正在同步全国图鉴索引...'
-              : '输入中文 / 英文 / 拼音 / 首字母 / 编号（如 皮卡丘、pkq、25）'
-          }
-          className="w-full rounded-xl py-2.5 pr-3 pl-9 text-sm font-medium transition focus:outline-none disabled:opacity-60"
-          style={{
-            backgroundColor: 'var(--bg-card-subtle)',
-            color: 'var(--ink-primary)',
-            border: '1.5px solid var(--border-strong)',
-          }}
+          placeholder={isLoadingCatalog ? '正在载入图鉴…' : '输入宝可梦名字、拼音或编号'}
         />
-
-        {isOpen && !isLoadingCatalog && (
-          <ul
-            id={listboxId}
-            role="listbox"
-            className="editorial-card absolute z-30 mt-1.5 max-h-60 w-full overflow-y-auto rounded-xl p-1"
+        {query && (
+          <button
+            className="clear"
+            disabled={isSubmitting}
+            aria-label="清空输入"
+            onClick={() => {
+              setQuery('');
+              setSelectedItem(null);
+              setHighlightedIndex(0);
+              navigated.current = false;
+              inputRef.current?.focus();
+              setIsOpen(false);
+            }}
           >
-            {suggestions.length === 0 ? (
-              <li
-                className="px-3 py-2.5 text-center text-xs font-medium"
-                style={{ color: 'var(--ink-muted)' }}
-              >
-                没有匹配的未猜宝可梦，请尝试中文、拼音首字母或图鉴编号
+            <X size={15} />
+          </button>
+        )}
+        {open && (
+          <ul id={listboxId} role="listbox" aria-label="匹配的宝可梦" className="options">
+            {!suggestions.length && (
+              <li role="option" aria-disabled="true">
+                没有匹配项，试试拼音或编号
               </li>
-            ) : (
-              suggestions.map((item, idx) => {
-                const isActive = idx === clampedIndex;
-                return (
-                  <li
-                    key={item.slug}
-                    id={`${listboxId}-opt-${idx}`}
-                    role="option"
-                    aria-selected={isActive}
-                    onMouseEnter={() => setHighlightedIndex(idx)}
-                    onMouseDown={(event) => {
-                      event.preventDefault();
-                      handlePickSuggestion(item);
-                    }}
-                    className="flex cursor-pointer items-center justify-between rounded-lg px-2.5 py-2 text-sm transition"
-                    style={
-                      isActive
-                        ? {
-                            backgroundColor: 'var(--accent-vermilion-soft)',
-                            color: 'var(--ink-primary)',
-                          }
-                        : {
-                            color: 'var(--ink-primary)',
-                          }
-                    }
-                  >
-                    <div className="flex items-center gap-2">
-                      <span
-                        className="font-mono text-xs font-bold"
-                        style={{ color: 'var(--accent-vermilion)' }}
-                      >
-                        {formatDexNumber(item.dexNumber)}
-                      </span>
-                      <span className="font-bold">{item.nameZhHans}</span>
-                      <span className="text-xs" style={{ color: 'var(--ink-muted)' }}>
-                        {item.nameEn}
-                      </span>
-                    </div>
-                    <span
-                      className="rounded px-1.5 py-0.5 font-mono text-[10px] font-bold"
-                      style={{
-                        backgroundColor: 'var(--bg-card-subtle)',
-                        color: 'var(--ink-secondary)',
-                        border: '1px solid var(--border-soft)',
-                      }}
-                    >
-                      GEN {formatGenerationRoman(item.generation)}
-                    </span>
-                  </li>
-                );
-              })
             )}
+            {suggestions.map((item, i) => (
+              <li
+                key={item.slug}
+                id={listboxId + '-' + i}
+                role="option"
+                aria-selected={i === clampedIndex}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => handlePickSuggestion(item)}
+              >
+                <small>{formatDexNumber(item.dexNumber)}</small>
+                {item.nameZhHans}
+                <span>{item.nameEn}</span>
+                <small>GEN {formatGenerationRoman(item.generation)}</small>
+              </li>
+            ))}
           </ul>
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-2">
+      <div className="actions">
         <button
-          type="button"
-          disabled={!canSubmit}
-          onClick={handleManualSubmit}
-          className="editorial-button-primary inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-black disabled:cursor-not-allowed disabled:opacity-45 sm:text-sm"
-        >
-          <Send className="h-3.5 w-3.5" />
-          <span>{isSubmitting ? '鉴定中...' : '提交猜测'}</span>
-        </button>
-
-        <button
-          type="button"
+          className={isFinalGiveUp ? 'btn-danger-soft' : 'btn-honey'}
           disabled={isSubmitting}
           onClick={onRequestHint}
-          className="editorial-button-secondary inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold disabled:cursor-not-allowed disabled:opacity-45"
         >
-          <Lightbulb className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent-brass)' }} />
-          <span>{hintLabel}</span>
-          {hintSubtext && (
-            <span
-              className="rounded px-1.5 py-0.5 font-mono text-[10px] font-black"
-              style={{
-                backgroundColor: 'var(--accent-brass-soft)',
-                color: 'var(--accent-brass)',
-              }}
-            >
-              {hintSubtext}
-            </span>
+          {isFinalGiveUp ? (
+            <Flag size={17} aria-hidden="true" />
+          ) : (
+            <Lightbulb size={18} aria-hidden="true" />
           )}
+          {hintLabel}
+          {hintSubtext && <small>{hintSubtext}</small>}
+        </button>
+        <button className="btn-primary" disabled={!canSubmit} onClick={handleManualSubmit}>
+          {isSubmitting ? '提交中…' : '确认答案'}
+          <ArrowRight size={19} aria-hidden="true" />
         </button>
       </div>
     </div>

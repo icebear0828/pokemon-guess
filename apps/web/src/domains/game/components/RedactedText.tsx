@@ -15,8 +15,8 @@ export function RedactedText({ text, className = '', as = 'p' }: RedactedTextPro
           key={`${index}-${segment.text.length}`}
           className="mx-0.5 inline-block rounded-[3px] px-1.5 py-0.5 font-mono text-[0.88em] font-black tracking-widest"
           style={{
-            backgroundColor: 'var(--redacted-bg)',
-            color: 'var(--redacted-fg)',
+            backgroundColor: 'var(--color-ink)',
+            color: 'var(--color-ink)',
           }}
           title="档案已涂黑脱敏"
         >

@@ -55,13 +55,18 @@ describe('GuessComposer', () => {
       />,
     );
 
+    expect(screen.getByRole('button', { name: /确认答案/ })).toBeDisabled();
     const input = screen.getByRole('combobox');
     fireEvent.focus(input);
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(onSubmitGuess).not.toHaveBeenCalled();
     fireEvent.change(input, { target: { value: 'pkq' } });
 
     expect(screen.getByText('皮卡丘')).toBeInTheDocument();
     expect(screen.queryByText('喷火龙')).not.toBeInTheDocument();
 
+    fireEvent.keyDown(input, { key: 'Enter', isComposing: true });
+    expect(onSubmitGuess).not.toHaveBeenCalled();
     fireEvent.keyDown(input, { key: 'Enter' });
     expect(onSubmitGuess).toHaveBeenCalledWith('pikachu');
   });
@@ -82,8 +87,11 @@ describe('GuessComposer', () => {
       />,
     );
 
+    expect(screen.getByRole('button', { name: /确认答案/ })).toBeDisabled();
     const input = screen.getByRole('combobox');
     fireEvent.focus(input);
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(onSubmitGuess).not.toHaveBeenCalled();
 
     expect(screen.queryByText('妙蛙种子')).not.toBeInTheDocument();
     fireEvent.keyDown(input, { key: 'ArrowDown' });
@@ -111,4 +119,28 @@ describe('GuessComposer', () => {
     fireEvent.click(screen.getByRole('button', { name: /要提示/ }));
     expect(onRequestHint).toHaveBeenCalledTimes(1);
   });
+});
+
+it('keeps the meadow visible on focus and allows clearing without guessing', () => {
+  const submit = vi.fn();
+  render(
+    <GuessComposer
+      catalog={CATALOG}
+      excludedSlugs={new Set()}
+      isLoadingCatalog={false}
+      isSubmitting={false}
+      hintLabel="提示"
+      onSubmitGuess={submit}
+      onRequestHint={vi.fn()}
+    />,
+  );
+  const input = screen.getByRole('combobox');
+  fireEvent.focus(input);
+  expect(input).toHaveAttribute('aria-expanded', 'false');
+  fireEvent.change(input, { target: { value: 'pkq' } });
+  expect(screen.getByRole('option')).toHaveTextContent('皮卡丘');
+  fireEvent.click(screen.getByRole('button', { name: '清空输入' }));
+  expect(input).toHaveValue('');
+  expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+  expect(submit).not.toHaveBeenCalled();
 });

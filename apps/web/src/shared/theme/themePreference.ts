@@ -24,8 +24,8 @@ export const DARK_SCHEME_QUERY = '(prefers-color-scheme: dark)';
 
 /** Page colour of each theme, for <meta name="theme-color">. */
 export const THEME_COLORS: Readonly<Record<ThemeMode, string>> = {
-  light: '#F3F1EB',
-  dark: '#141310',
+  light: '#FFFBF0',
+  dark: '#182944',
 };
 
 function isThemeMode(value: string | null): value is ThemeMode {

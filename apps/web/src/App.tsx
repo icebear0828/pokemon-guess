@@ -19,19 +19,16 @@ export function App() {
   const [endlessRoundNonce, setEndlessRoundNonce] = useState<number>(1);
   const [endlessLocalStreak, setEndlessLocalStreak] = useState<number>(0);
 
-  const showToast = useCallback(
-    (text: string, tone: 'success' | 'info' | 'error' = 'info') => {
-      if (toastTimerRef.current !== null) {
-        window.clearTimeout(toastTimerRef.current);
-      }
-      setToast({ id: Date.now(), text, tone });
-      toastTimerRef.current = window.setTimeout(() => {
-        setToast(null);
-        toastTimerRef.current = null;
-      }, 3600);
-    },
-    [],
-  );
+  const showToast = useCallback((text: string, tone: 'success' | 'info' | 'error' = 'info') => {
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    setToast({ id: Date.now(), text, tone });
+    toastTimerRef.current = window.setTimeout(() => {
+      setToast(null);
+      toastTimerRef.current = null;
+    }, 3600);
+  }, []);
 
   const auth = useAuth(
     () => showToast('已退出登录，切换回游客档案模式', 'info'),
@@ -42,17 +39,14 @@ export function App() {
 
   const handlePromptLogin = useCallback(() => {
     if (!auth.oauthConfigured) {
-      showToast(
-        'Discord OAuth 密钥尚未配置，暂无法跳转登录；游客模式已完整开放游玩！',
-        'info',
-      );
+      showToast('Discord OAuth 密钥尚未配置，暂无法跳转登录；游客模式已完整开放游玩！', 'info');
       return;
     }
     window.location.href = '/api/auth/discord';
   }, [auth.oauthConfigured, showToast]);
 
   return (
-    <div className="editorial-paper flex min-h-screen flex-col">
+    <div className="site" data-view={activeTab}>
       <EditorialHeader
         activeTab={activeTab}
         onSelectTab={setActiveTab}
@@ -63,7 +57,7 @@ export function App() {
         onNotify={(msg) => showToast(msg, 'info')}
       />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-4 sm:px-6">
+      <main>
         {activeTab === 'daily' && (
           <DailyPage
             catalog={catalog}
@@ -71,7 +65,6 @@ export function App() {
             isGuest={auth.user === null}
             onGoEndless={() => setActiveTab('endless')}
             onPromptLogin={handlePromptLogin}
-            onNotify={showToast}
           />
         )}
 
@@ -89,7 +82,6 @@ export function App() {
             onStartNewRound={() => setEndlessRoundNonce((n) => n + 1)}
             onStreakChange={setEndlessLocalStreak}
             onPromptLogin={handlePromptLogin}
-            onNotify={showToast}
           />
         )}
 
@@ -101,24 +93,6 @@ export function App() {
           />
         )}
       </main>
-
-      <footer
-        className="border-t py-3 text-center text-[11px]"
-        style={{
-          borderColor: 'var(--border-soft)',
-          backgroundColor: 'var(--bg-header)',
-          color: 'var(--ink-muted)',
-        }}
-      >
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 sm:px-6">
-          <span className="font-medium">
-            宝可梦猜猜看 · Pokédex Field Guide（Gen I–IX · 6 级防剧透渐进揭示）
-          </span>
-          <span className="font-mono font-bold">
-            图鉴索引：{catalogQuery.data ? `${catalogQuery.data.total} 只已就绪` : '同步中...'}
-          </span>
-        </div>
-      </footer>
 
       <ToastBanner toast={toast} onDismiss={() => setToast(null)} />
     </div>

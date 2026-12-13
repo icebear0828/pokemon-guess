@@ -28,13 +28,14 @@ describe('EditorialHeader & ThemeProvider', () => {
 
     expect(document.documentElement.getAttribute('data-theme')).toBe('light');
 
-    const toggleBtn = screen.getByRole('button', { name: /切换夜间典藏主题/ });
+    expect(screen.getByText('每日挑战')).toBeInTheDocument();
+    const toggleBtn = screen.getByRole('button', { name: /切换至夜间模式/ });
     fireEvent.click(toggleBtn);
 
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
     expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark');
 
-    const toggleBackBtn = screen.getByRole('button', { name: /切换日间画册主题/ });
+    const toggleBackBtn = screen.getByRole('button', { name: /切换至日间模式/ });
     fireEvent.click(toggleBackBtn);
     expect(document.documentElement.getAttribute('data-theme')).toBe('light');
   });

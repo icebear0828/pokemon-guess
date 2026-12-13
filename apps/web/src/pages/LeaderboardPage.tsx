@@ -1,7 +1,6 @@
+import { Medal, Trophy } from 'lucide-react';
 import { useState } from 'react';
 import type { AuthUser, LeaderboardScope } from '@pokemon/shared';
-import { CalendarDays, Flame, Globe, Trophy, Users } from 'lucide-react';
-import { LeaderboardPodium } from '../domains/ranking/components/LeaderboardPodium';
 import { StandingsTable } from '../domains/ranking/components/StandingsTable';
 import { TrainerStatsCard } from '../domains/ranking/components/TrainerStatsCard';
 import {
@@ -19,11 +18,7 @@ interface LeaderboardPageProps {
 
 type BoardMode = 'daily' | 'endless';
 
-export function LeaderboardPage({
-  user,
-  oauthConfigured,
-  onPromptLogin,
-}: LeaderboardPageProps) {
+export function LeaderboardPage({ user, oauthConfigured, onPromptLogin }: LeaderboardPageProps) {
   const [boardMode, setBoardMode] = useState<BoardMode>('daily');
   const [scope, setScope] = useState<LeaderboardScope>('guild');
   const todayKey = getTodayShanghaiDateKey();
@@ -40,7 +35,7 @@ export function LeaderboardPage({
   const hasEntries = boardMode === 'daily' ? dailyEntries.length > 0 : endlessEntries.length > 0;
 
   return (
-    <div className="space-y-5">
+    <div className="ranking">
       <TrainerStatsCard
         user={user}
         oauthConfigured={oauthConfigured}
@@ -50,187 +45,83 @@ export function LeaderboardPage({
         onPromptLogin={onPromptLogin}
       />
 
-      <section className="editorial-card overflow-hidden rounded-2xl">
-        {/* Controls Masthead */}
-        <div
-          className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-3.5"
-          style={{
-            backgroundColor: 'var(--bg-card-subtle)',
-            borderColor: 'var(--border-soft)',
-          }}
-        >
-          {/* Board Mode Tabs */}
-          <div
-            className="inline-flex rounded-xl p-1"
-            style={{
-              backgroundColor: 'var(--bg-card)',
-              border: '1px solid var(--border-soft)',
-            }}
-          >
-            <button
-              type="button"
-              onClick={() => setBoardMode('daily')}
-              className="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-black transition"
-              style={
-                boardMode === 'daily'
-                  ? {
-                      backgroundColor: 'var(--accent-vermilion)',
-                      color: '#FFFFFF',
-                      border: '1px solid #1C1917',
-                    }
-                  : { color: 'var(--ink-secondary)', border: '1px solid transparent' }
-              }
-            >
-              <CalendarDays className="h-3.5 w-3.5" />
-              <span>今日榜单</span>
+      <section className="game-card ledger-card">
+        <div className="card-head">
+          <h2>
+            <Trophy aria-hidden="true" size={21} />
+            研究协会榜册
+          </h2>
+          <div className="segment">
+            <button aria-pressed={scope === 'guild'} onClick={() => setScope('guild')}>
+              群内
             </button>
-            <button
-              type="button"
-              onClick={() => setBoardMode('endless')}
-              className="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-black transition"
-              style={
-                boardMode === 'endless'
-                  ? {
-                      backgroundColor: 'var(--ink-primary)',
-                      color: 'var(--ink-inverse)',
-                      border: '1px solid var(--border-strong)',
-                    }
-                  : { color: 'var(--ink-secondary)', border: '1px solid transparent' }
-              }
-            >
-              <Flame className="h-3.5 w-3.5" />
-              <span>连胜总榜</span>
+            <button aria-pressed={scope === 'all'} onClick={() => setScope('all')}>
+              全服
             </button>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            {boardMode === 'daily' && (
-              <div className="flex items-center gap-1.5">
-                <input
-                  type="date"
-                  aria-label="选择榜单日期"
-                  value={selectedDate}
-                  max={todayKey}
-                  onChange={(e) => {
-                    if (e.target.value) {
-                      setSelectedDate(e.target.value);
-                    }
-                  }}
-                  className="rounded-lg px-2.5 py-1.5 font-mono text-xs font-bold focus:outline-none"
-                  style={{
-                    backgroundColor: 'var(--bg-card)',
-                    color: 'var(--ink-primary)',
-                    border: '1px solid var(--border-soft)',
-                  }}
-                />
-                {selectedDate !== todayKey && (
-                  <button
-                    type="button"
-                    onClick={() => setSelectedDate(todayKey)}
-                    className="editorial-button-secondary rounded-lg px-2.5 py-1 text-xs font-bold"
-                  >
-                    今日
-                  </button>
-                )}
-              </div>
-            )}
-
-            {/* Guild / Global Scope Toggle */}
-            <div
-              className="inline-flex rounded-xl p-1"
-              style={{
-                backgroundColor: 'var(--bg-card)',
-                border: '1px solid var(--border-soft)',
-              }}
-            >
-              <button
-                type="button"
-                onClick={() => setScope('guild')}
-                className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-black transition"
-                style={
-                  scope === 'guild'
-                    ? {
-                        backgroundColor: 'var(--accent-emerald)',
-                        color: '#FFFFFF',
-                        border: '1px solid #1C1917',
-                      }
-                    : { color: 'var(--ink-secondary)', border: '1px solid transparent' }
-                }
-              >
-                <Users className="h-3.5 w-3.5" />
-                <span>群内榜</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setScope('all')}
-                className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-black transition"
-                style={
-                  scope === 'all'
-                    ? {
-                        backgroundColor: 'var(--ink-primary)',
-                        color: 'var(--ink-inverse)',
-                        border: '1px solid var(--border-strong)',
-                      }
-                    : { color: 'var(--ink-secondary)', border: '1px solid transparent' }
-                }
-              >
-                <Globe className="h-3.5 w-3.5" />
-                <span>全服榜</span>
-              </button>
-            </div>
           </div>
         </div>
-
-        {/* Standings Body */}
-        <div className="p-5">
+        <div className="ledger-body">
+          <div className="filters">
+            <nav className="board-tabs" aria-label="榜单类型">
+              <button
+                aria-current={boardMode === 'daily' ? 'page' : undefined}
+                onClick={() => setBoardMode('daily')}
+              >
+                每日榜
+              </button>
+              <button
+                aria-current={boardMode === 'endless' ? 'page' : undefined}
+                onClick={() => setBoardMode('endless')}
+              >
+                练习榜
+              </button>
+            </nav>
+            {boardMode === 'daily' && (
+              <input
+                aria-label="榜单日期"
+                type="date"
+                value={selectedDate}
+                max={todayKey}
+                onChange={(e) =>
+                  setSelectedDate(
+                    e.target.value && e.target.value <= todayKey ? e.target.value : todayKey,
+                  )
+                }
+              />
+            )}
+          </div>
           {isLoadingBoard ? (
-            <div className="space-y-2.5">
-              {[0, 1, 2, 3].map((i) => (
-                <div
-                  key={i}
-                  className="h-14 animate-pulse rounded-xl"
-                  style={{ backgroundColor: 'var(--bg-card-subtle)' }}
-                />
-              ))}
-            </div>
+            <p role="status" className="loading-panel">
+              正在翻阅协会名册…
+            </p>
           ) : isErrorBoard ? (
-            <div
-              className="py-10 text-center text-xs font-bold"
-              style={{ color: 'var(--accent-vermilion)' }}
-            >
-              拉取排行榜数据失败，请稍后重试。
+            <div className="loading-panel">
+              <button
+                className="btn-soft"
+                onClick={() => void (boardMode === 'daily' ? dailyQuery : endlessQuery).refetch()}
+              >
+                载入失败，重试
+              </button>
             </div>
-          ) : !hasEntries ? (
-            <div className="flex flex-col items-center gap-2 py-12 text-center">
-              {boardMode === 'daily' ? (
-                <Trophy className="h-9 w-9" style={{ color: 'var(--ink-muted)' }} />
-              ) : (
-                <Flame className="h-9 w-9" style={{ color: 'var(--ink-muted)' }} />
-              )}
-              <p className="text-sm font-black" style={{ color: 'var(--ink-primary)' }}>
-                {boardMode === 'daily' ? `${selectedDate} ` : ''}
-                {scope === 'guild' ? '群内榜' : '全服榜'}暂无上榜记录
-              </p>
-              <p className="text-xs" style={{ color: 'var(--ink-muted)' }}>
-                {boardMode === 'daily'
-                  ? '登录后完成今日挑战，率先在图鉴名录留名！'
-                  : '在「自由练习」中冲击连胜纪录，刷新最高分！'}
-              </p>
-            </div>
+          ) : hasEntries ? (
+            <StandingsTable
+              mode={boardMode}
+              currentUserId={user?.discordId ?? null}
+              dailyEntries={dailyEntries}
+              endlessEntries={endlessEntries}
+            />
           ) : (
-            <>
-              <LeaderboardPodium
-                mode={boardMode}
-                dailyEntries={dailyEntries}
-                endlessEntries={endlessEntries}
-              />
-              <StandingsTable
-                mode={boardMode}
-                dailyEntries={dailyEntries}
-                endlessEntries={endlessEntries}
-                currentUserId={user?.discordId ?? null}
-              />
-            </>
+            <div className="empty">
+              <div className="empty-medal">
+                <Medal size={38} aria-hidden="true" />
+              </div>
+              <h3>暂无上榜记录</h3>
+              <p>
+                {boardMode === 'daily'
+                  ? '登录后完成每日挑战，就能在榜册留下名次。'
+                  : '完成自由练习，挑战最长连胜纪录。'}
+              </p>
+            </div>
           )}
         </div>
       </section>

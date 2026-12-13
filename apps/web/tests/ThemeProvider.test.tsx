@@ -93,7 +93,7 @@ describe('ThemeProvider', () => {
     document.documentElement.removeAttribute('data-theme');
     meta = document.createElement('meta');
     meta.name = 'theme-color';
-    meta.content = '#F3F1EB';
+    meta.content = '#FFFBF0';
     document.head.append(meta);
   });
 
@@ -108,7 +108,7 @@ describe('ThemeProvider', () => {
     expect(shownTheme()).toBe('dark');
     expect(screen.getByLabelText('theme')).toHaveTextContent('dark');
     expect(screen.getByLabelText('preference')).toHaveTextContent('system');
-    expect(meta.content).toBe('#141310');
+    expect(meta.content).toBe('#182944');
     expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBeNull();
   });
 
@@ -117,7 +117,7 @@ describe('ThemeProvider', () => {
     renderProvider();
     system.set(false);
     expect(shownTheme()).toBe('light');
-    expect(meta.content).toBe('#F3F1EB');
+    expect(meta.content).toBe('#FFFBF0');
   });
 
   it('saves a manual switch, which then outlives system changes', () => {

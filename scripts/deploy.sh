@@ -131,6 +131,7 @@ rsync -az --delete \
   --exclude 'node_modules' \
   --exclude 'dist' \
   --exclude '.git' \
+  --exclude '.design' \
   --exclude '.env' \
   --exclude '.env.local' \
   --exclude '.env.*.local' \

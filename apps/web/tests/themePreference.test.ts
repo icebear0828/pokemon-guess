@@ -109,5 +109,5 @@ describe('writeThemePreference', () => {
 });
 
 it('gives the browser chrome the page colour of each theme', () => {
-  expect(THEME_COLORS).toEqual({ light: '#F3F1EB', dark: '#141310' });
+  expect(THEME_COLORS).toEqual({ light: '#FFFBF0', dark: '#182944' });
 });

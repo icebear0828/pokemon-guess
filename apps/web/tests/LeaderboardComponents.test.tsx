@@ -2,7 +2,6 @@ import './setup';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import type { DailyLeaderboardEntry, EndlessLeaderboardEntry } from '@pokemon/shared';
-import { LeaderboardPodium } from '../src/domains/ranking/components/LeaderboardPodium';
 import { StandingsTable } from '../src/domains/ranking/components/StandingsTable';
 
 const DAILY_ENTRIES: readonly DailyLeaderboardEntry[] = [
@@ -63,11 +62,10 @@ const ENDLESS_ENTRIES: readonly EndlessLeaderboardEntry[] = [
   },
 ];
 
-describe('LeaderboardPodium & StandingsTable', () => {
-  it('renders top-3 podium entries and full daily standings table', () => {
+describe('StandingsTable', () => {
+  it('renders a single ledger row per daily player', () => {
     render(
       <>
-        <LeaderboardPodium mode="daily" dailyEntries={DAILY_ENTRIES} endlessEntries={[]} />
         <StandingsTable
           mode="daily"
           dailyEntries={DAILY_ENTRIES}
@@ -77,9 +75,9 @@ describe('LeaderboardPodium & StandingsTable', () => {
       </>,
     );
 
-    expect(screen.getAllByText('小智').length).toBeGreaterThanOrEqual(2);
-    expect(screen.getAllByText('竹兰').length).toBeGreaterThanOrEqual(2);
-    expect(screen.getAllByText('大吾').length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText('小智').length).toBe(1);
+    expect(screen.getAllByText('竹兰').length).toBe(1);
+    expect(screen.getAllByText('大吾').length).toBe(1);
     expect(screen.getByText('14s')).toBeInTheDocument();
     expect(screen.getByText('我')).toBeInTheDocument();
   });

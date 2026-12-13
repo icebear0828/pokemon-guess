@@ -6,6 +6,7 @@ import { EndlessControlStrip } from '../src/domains/game/components/EndlessContr
 
 describe('EndlessControlStrip', () => {
   it('switches difficulty across easy, normal, and hard', () => {
+    const start = vi.fn();
     const onChangeDifficulty = vi.fn();
 
     render(
@@ -16,16 +17,19 @@ describe('EndlessControlStrip', () => {
         isStarting={false}
         onChangeDifficulty={onChangeDifficulty}
         onChangeGenerations={vi.fn()}
-        onStartNewRound={vi.fn()}
+        onStartNewRound={start}
       />,
     );
-
+    fireEvent.click(screen.getByRole('button', { name: /练习设置/ }));
     expect(screen.getByText(/简单 0\.8x/)).toBeInTheDocument();
-    expect(screen.getByText(/普通 1\.0x/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /普通 1\.0x/ })).toBeInTheDocument();
     expect(screen.getByText(/硬核 1\.5x/)).toBeInTheDocument();
     expect(screen.getByText('4')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /硬核 1\.5x/ }));
+    expect(onChangeDifficulty).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText('确认开新局'));
+    expect(start).toHaveBeenCalledTimes(1);
     expect(onChangeDifficulty).toHaveBeenCalledWith('hard');
   });
 
@@ -43,14 +47,17 @@ describe('EndlessControlStrip', () => {
         onStartNewRound={vi.fn()}
       />,
     );
-
+    fireEvent.click(screen.getByRole('button', { name: /练习设置/ }));
     fireEvent.click(screen.getByRole('button', { name: /I 关都/ }));
     expect(onChangeGenerations).not.toHaveBeenCalled();
 
     fireEvent.click(screen.getByRole('button', { name: /IV 神奥/ }));
-    expect(onChangeGenerations).toHaveBeenCalledWith([1, 4]);
+    expect(screen.getByRole('button', { name: /IV 神奥/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText('已选 2 / 9')).toBeInTheDocument();
+    expect(onChangeGenerations).not.toHaveBeenCalled();
 
     fireEvent.click(screen.getByRole('button', { name: '全选' }));
+    fireEvent.click(screen.getByText('确认开新局'));
     expect(onChangeGenerations).toHaveBeenCalledWith([...ALL_GENERATIONS]);
   });
 });

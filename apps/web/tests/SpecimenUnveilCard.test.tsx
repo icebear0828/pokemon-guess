@@ -85,8 +85,8 @@ const WON_SESSION: GameSessionResponse = {
   },
 };
 
-describe('SpecimenUnveilCard', () => {
-  it('displays full Pokédex unveil dossier, copies Discord share card, and triggers play again', async () => {
+describe('SpecimenUnveilCard (zero-modal in-place Pokédex reveal)', () => {
+  it('renders full Pokédex reveal dossier directly without needing a modal, copies Discord share card, and triggers play again', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'clipboard', {
       value: { writeText },
@@ -105,10 +105,14 @@ describe('SpecimenUnveilCard', () => {
       />,
     );
 
-    expect(screen.getByText('皮卡丘')).toBeInTheDocument();
+    // Full Pokédex info is visible immediately in place (zero modal click required)
+    expect(screen.queryByRole('button', { name: '查看图鉴' })).not.toBeInTheDocument();
+    expect(screen.getByLabelText('完整图鉴档案')).toBeInTheDocument();
+    expect(screen.getAllByText('皮卡丘').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('Pikachu')).toBeInTheDocument();
     expect(screen.getByText('名侦探皮卡丘')).toBeInTheDocument();
-    expect(screen.getByText(/❌ ⏭️ ✅ ⬜ ⬜ ⬜/)).toBeInTheDocument();
+    expect(screen.getByText('320')).toBeInTheDocument();
+    expect(screen.getByText('× 雷丘')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /复制 Discord 战绩卡/ }));
 

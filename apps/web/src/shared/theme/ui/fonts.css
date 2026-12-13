@@ -1,0 +1,20 @@
+/* Fixed interface copy only. Keep names and entries on the full variable families.
+   Regenerate with uv run scripts/subset_ui_fonts.py from the repository root. */
+@font-face {
+  font-family: 'Meadow Sans';
+  src: url('./ui-sans-450.woff2') format('woff2');
+  font-weight: 100 599;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Meadow Sans';
+  src: url('./ui-sans-750.woff2') format('woff2');
+  font-weight: 600 799;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Meadow Sans';
+  src: url('./ui-sans-900.woff2') format('woff2');
+  font-weight: 800 900;
+  font-display: swap;
+}

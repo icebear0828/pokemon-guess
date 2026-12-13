@@ -46,7 +46,7 @@ describe('index.html theme boot script', () => {
     document.documentElement.removeAttribute('data-theme');
     meta = document.createElement('meta');
     meta.name = 'theme-color';
-    meta.content = '#F3F1EB';
+    meta.content = '#FFFBF0';
     document.head.append(meta);
   });
 
@@ -82,6 +82,6 @@ describe('index.html theme boot script', () => {
   });
 
   it('ships the theme-color meta the script updates', () => {
-    expect(indexHtml).toMatch(/<meta name="theme-color" content="#F3F1EB" \/>/);
+    expect(indexHtml).toMatch(/<meta name="theme-color" content="#FFFBF0" \/>/);
   });
 });
